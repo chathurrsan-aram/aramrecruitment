@@ -124,7 +124,7 @@
   color: white;
   border-color: transparent;
 }
-.overlay:not([data-scrolled]) .bar > .logo img { filter: brightness(0) invert(1); }
+.overlay:not([data-scrolled]) .brand .logo img { filter: brightness(0) invert(1); }
 .overlay:not([data-scrolled]) .desktop a[aria-current] { color: white; }
 .overlay:not([data-scrolled]) .desktop a:hover { color: #e5d3ff; }
 .overlay:not([data-scrolled]) .join { background: #704ca2; }
@@ -143,3 +143,21 @@
 }
 
 @media (scripting:none) { .overlay { position: relative; } }
+
+.brand { display: flex; align-items: center; gap: clamp(12px,1.35vw,24px); }
+.bar[data-review] { gap: clamp(12px,1.8vw,32px); }
+@media (min-width:1000px) and (max-width:1280px) {
+  .bar[data-review] { grid-template-columns: auto 1fr auto; }
+  .bar[data-review] .desktop { justify-content: center; gap: 1.7vw; }
+  .bar[data-review] .join { padding-inline: 12px; gap: .85em; }
+}
+@media (max-width:449px) {
+  .bar[data-review] { gap: 6px; }
+  .bar[data-review] .brand, .bar[data-review] .actions { gap: 8px; }
+  .bar[data-review] .logo { width: clamp(48px,14vw,62px); }
+  .bar[data-review] .join { padding-inline: 12px; }
+  .bar[data-review] .join svg { display: none; }
+}
+@media (max-width:385px) {
+  .bar[data-review] .join .name { display: none; }
+}

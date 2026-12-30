@@ -2,10 +2,14 @@ export const origin = 'https://www.aram.org.uk';
 
 export const navigation = [
   { href: '/about', label: 'About' },
-  { href: '/initiatives', label: 'Initiatives' },
   { href: '/trip', label: 'The trip' },
   { href: '/research', label: 'Research' },
+  { href: '/initiatives', label: 'Initiatives' },
   { href: '/community/events', label: 'Community' },
+  { href: '/learn', label: 'Learn' },
+];
+
+export const resources = [
   { href: '/partners', label: 'Partners' },
   { href: '/reports', label: 'Reports' },
 ];

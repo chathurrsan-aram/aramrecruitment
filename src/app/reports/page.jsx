@@ -1,3 +1,4 @@
+import Opening from '@/components/site/Opening';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import NextStory from '@/components/site/NextStory';
@@ -7,11 +8,11 @@ import styles from './reports.module.css';
 export default function ReportsPage() {
   return (
     <>
-      <div className="wrap">
-        <header className={styles.head}>
-          <h1 className="display">Reports and resources</h1>
-          <p className="lead">Read about the trips, see how funds were spent and find a role on the team.</p>
-        </header>
+      <Opening title="Reports and resources" image="planning" focus="54% 48%" jump="#library" action="Browse the archive"
+        alt="Volunteers sitting together to plan a visit" color="orchid">
+        Read what each team set out to do, where the money went and what they wanted the next group to know.
+      </Opening>
+      <div className="wrap" id="library">
         <Archive/>
         <aside className={styles.note}>
           <h2>About the archive</h2>

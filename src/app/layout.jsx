@@ -12,7 +12,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-GB" data-scroll-behavior="smooth">
       <body className="bg-aram-warm-50 text-aram-warm-500 antialiased">
-        <LayoutShell>{children}</LayoutShell>
+        <LayoutShell preview={process.env.VERCEL_ENV === 'preview'}>{children}</LayoutShell>
       </body>
     </html>
   );

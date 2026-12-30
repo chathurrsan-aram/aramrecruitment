@@ -1,18 +1,18 @@
+import Opening from '@/components/site/Opening';
 import WorkIndex from '@/components/initiatives/WorkIndex';
 import NextStory from '@/components/site/NextStory';
 import initiatives from '@/data/initiatives';
 import activities from '@/data/tripActivities';
-import styles from '@/components/initiatives/projects.module.css';
 
 export default function InitiativesPage() {
   return (
     <>
-      <header className={`wrap ${styles.intro}`}>
-        <h1 className="display">Our initiatives</h1>
-        <p className="lead">Some projects begin with a workshop in Sri Lanka. Others happen every week, across time zones. Here’s what we’ve tried and what we’re still working on.</p>
-      </header>
+      <Opening title="Our initiatives" image="apprentice" focus="66% 44%" jump="#projects" action="Our projects"
+        alt="Students and an Aram volunteer work out a budget at Tea Leaf Trust" color="gold">
+        A conversation on a trip can turn into a weekly video call, a letter across the world or a project led by a local team.
+      </Opening>
       <WorkIndex projects={initiatives} activities={activities}/>
-      <NextStory href="/join" label="Volunteer with us">Join a project team</NextStory>
+      <NextStory href="/community/events" label="Aram community">Meet people between trips</NextStory>
     </>
   );
 }

@@ -8,8 +8,8 @@ const east = districtPaths(geo).filter(district => ['TC', 'BC', 'AP'].includes(d
 
 export default function EasternProvince() {
   return (
-    <Link href="/research?view=map&district=TC" className={styles.east} aria-label="View on map — Trincomalee, Eastern Province">
-      <svg viewBox="0 0 640 520" aria-hidden="true">
+    <Link href="/research?view=map&district=TC" className={styles.east}>
+      <svg viewBox="0 0 640 520" role="img" aria-label="Trincomalee, Eastern Province">
         <g transform="translate(-69 0) scale(.865)">
           <image href="/field/coast.svg" x="130" y="10" width="380" height="590"/>
           {east.map(({ code, d }) => (

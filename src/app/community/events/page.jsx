@@ -1,3 +1,4 @@
+import Opening from '@/components/site/Opening';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { communityEvents, upcomingEvents, eventDate } from '@/data/community';
@@ -15,14 +16,10 @@ export default function EventsPage() {
   const instagram = social.find(item => item.label === 'Instagram');
   return (
     <>
-      <header className={styles.hero}>
-        <div className={`wrap ${styles.head}`}>
-          <h1 className="display">Aram community</h1>
-          <p className="lead">Meet other people in the Tamil diaspora, talk about what connects us to Sri Lanka and bring an idea of your own.</p>
-        </div>
-        <img fetchPriority="high" src="/field/workshop-table.webp" width="1454" height="582"
-          alt="Small groups talking around a table at Aram’s London workshop on Tamil identity"/>
-      </header>
+      <Opening title="Aram community" image="workshop-table" focus="43% 35%" jump="#upcoming" action="Our gatherings"
+        alt="Small groups talking around a table at Aram’s London workshop on Tamil identity" color="orchid" align="middle">
+        Some of us met on the coach in Sri Lanka. Others came along to a discussion in London. You’re welcome to come just to meet people.
+      </Opening>
       <section className={`wrap ${styles.upcoming}`} data-empty={!events.length} id="upcoming">
         <h2>Upcoming events</h2>
         {events.length ? (
@@ -55,11 +52,11 @@ export default function EventsPage() {
             <h2 className="title">What does being Tamil mean to you?</h2>
             <p>In November we got together with Debatable in London for a debate and workshop on Tamil identity. We started with heritage and inheritance.</p>
             <p>For some of us, our first connection to Sri Lanka was a language we spoke at home. For others it was through relatives, stories or a visit. What do we choose to pass on?</p>
-            <Link className="text-link" href="/about">How Aram started <ArrowRight size={18}/></Link>
+            <Link className="text-link" href="/join#events-lead">Help plan a gathering <ArrowRight size={18}/></Link>
           </Reveal>
         </div>
       </section>
-      <NextStory href="/join#events-lead" label="Volunteer as Events Lead">Help plan the next event</NextStory>
+      <NextStory href="/learn" label="Media and education">What we’ve learnt together</NextStory>
     </>
   );
 }

@@ -124,3 +124,7 @@
   .intro p { max-width: 52ch; }
   .intro { padding-block: 108px 48px; }
 }
+
+:global([data-design="v2"]) .opening { min-height: max(536px,74svh); }
+:global([data-design="v2"]) .intro { padding-block: 4.5rem 2.75rem; }
+:global([data-design="v2"]) .intro h1 { font-size: clamp(3.1rem,7.3vw,8rem); }

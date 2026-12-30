@@ -1,5 +1,3 @@
-.head { padding-block: clamp(62px,7vw,136px) clamp(36px,4.6vw,88px); }
-.head p { margin-top: 1.5em; max-width: 46ch; }
 .filters { display: flex; flex-wrap: wrap; gap: 4px 1.2vw; align-items: center; padding: 12px 0; border-block: 1px solid var(--rule); }
 .filters button { font-size: clamp(1rem,1.15vw,1.33rem); font-weight: 570; padding-inline: clamp(1rem,1.5vw,1.8rem); min-height: 46px; border-radius: 3px; transition: color .25s, background .25s; }
 .filters button:hover { background: var(--lilac); color: var(--purple); }
@@ -30,8 +28,6 @@
   .pub h2, .note h2 { font-size: clamp(1.5rem,5.65vw,2.15rem); }
   .pub div { flex: 1; }
   .pub h2 a { gap: 8px; }
-  .head { padding-block: 44px 34px; }
-  .head p { margin-top: 1.1em; }
   .filters { gap: 4px; }
   .filters button { font-size: .98rem; padding-inline: 12px; }
   .actions { gap: 0 1rem; }

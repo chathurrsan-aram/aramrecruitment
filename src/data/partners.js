@@ -5,7 +5,7 @@ export const partners = [
     sectors: ['education', 'wellbeing'],
     oneLiner: 'Education and life skills for young people from tea estates.',
     description: 'Tea Leaf Trust teaches English, business and life skills. Some graduates return to teach. In Nanu Oya, students and Aram volunteers worked together on the Upcountry Apprentice business challenge.',
-    activity: { label: 'Inside the Apprentice challenge', href: '/trip' },
+    activity: { label: 'Inside the Apprentice challenge', href: '/trip#hills' },
     website: 'https://tealeaftrust.com/',
   },
   {

@@ -4,10 +4,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
-import { navigation } from '@/lib/site';
+import { navigation, resources } from '@/lib/site';
+import DesignSwitch from './DesignSwitch';
 import styles from './chrome.module.css';
 
 const extras = [
+  ...resources,
   { href: '/research/insights', label: 'Writing' },
   { href: '/members', label: 'Members · Coming soon' },
 ];
@@ -68,9 +70,9 @@ function Menu() {
   );
 }
 
-export default function Navbar() {
+export default function Navbar({ review }) {
   const pathname = usePathname();
-  const overlay = pathname === '/' || pathname === '/research';
+  const overlay = review !== 'v2' && ['/', ...navigation.map(item => item.href), '/join', '/partners', '/reports'].includes(pathname);
   const bar = useRef(null);
 
   useEffect(() => {
@@ -87,8 +89,11 @@ export default function Navbar() {
 
   return (
     <header ref={bar} className={`${styles.header} ${overlay ? styles.overlay : ''}`}>
-      <div className={`wrap ${styles.bar}`}>
-        <Logo />
+      <div className={`wrap ${styles.bar}`} data-review={review ? true : undefined}>
+        <div className={styles.brand}>
+          <Logo />
+          <DesignSwitch mode={review} />
+        </div>
         <nav aria-label="Main navigation" className={styles.desktop}>
           {navigation.map(({ href, label }) => (
             <Link key={href} href={href}
@@ -98,8 +103,8 @@ export default function Navbar() {
           ))}
         </nav>
         <div className={styles.actions}>
-          <Link href="/join" className={`button ${styles.join}`} aria-current={pathname === '/join' ? 'page' : undefined}>
-            Join Aram <ArrowRight size={18} aria-hidden="true"/>
+          <Link href="/join" className={`button ${styles.join}`} aria-label="Join Aram" aria-current={pathname === '/join' ? 'page' : undefined}>
+            <span>Join<span className={styles.name}> Aram</span></span> <ArrowRight size={18} aria-hidden="true"/>
           </Link>
           <Menu key={pathname}/>
         </div>

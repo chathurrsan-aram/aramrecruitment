@@ -71,3 +71,21 @@
 .follow:hover svg { transform: translateY(4px); }
 @media (min-width:741px) and (max-width:939px) { .words h1 { font-size: 9.2vw; } }
 @media (max-width:740px) { .follow { font-size: 1rem; gap: 13px; } }
+
+/* The original film continues in both layouts. */
+:global([data-design="v1"]) .hero { align-items: center; }
+:global([data-design="v1"]) .words { text-align: center; padding-top: calc(var(--nav-h) + 2.8svh); }
+:global([data-design="v1"]) .words h1 { margin-inline: auto; }
+:global([data-design="v1"]) .copy { text-wrap: balance; margin-inline: auto; max-width: 52ch; }
+:global([data-design="v1"]) .scene::after { background:
+  radial-gradient(ellipse 47% 46% at 50% 46%, #10091b2f 20%, #10091b25 54%, transparent 100%),
+  linear-gradient(#10091bc6, #10091b54 18%, #10091b88 29%, #10091b96 61%, #10091b96 74%, #10091b47 100%); }
+:global([data-design="v2"]) .hero { min-height: max(520px,77svh); }
+:global([data-design="v2"]) .words { padding-top: 9svh; }
+@media (max-width:740px) {
+  :global([data-design="v1"]) .words h1 { max-width: 8.5ch; }
+  :global([data-design="v2"]) .hero { min-height: max(530px,78svh); }
+}
+@media (min-width:741px) and (max-height:610px) {
+  :global([data-design="v1"]) .hero { min-height: 545px; }
+}

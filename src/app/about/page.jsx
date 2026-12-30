@@ -1,3 +1,4 @@
+import Opening from '@/components/site/Opening';
 import Link from 'next/link';
 import { ArrowRight, Plus } from 'lucide-react';
 import { timelineEvents } from '@/data/timeline';
@@ -7,40 +8,33 @@ import styles from './about.module.css';
 
 const approach = [
   {
-    title: 'Discovery',
+    title: 'The trip',
     copy: 'Before each trip, we ask local teams what they are already working on. We plan workshops together, then spend time in the places where those plans have to work. That can mean sitting in on a class or following a student team as they test a business idea.',
     href: '/trip',
-    action: 'Join us on the road',
+    action: 'Follow the trip',
   },
   {
     title: 'Research and insights',
     copy: 'Volunteers write down what they see and hear, including the questions they leave with. Our map connects those notes to places and partners. In our essays, we take a closer look at one subject, such as how women organise their own savings groups.',
     href: '/research',
-    action: 'Explore the field notes',
+    action: 'Read the field notes',
   },
   {
     title: 'Long-term initiatives',
     copy: 'A video call is only useful if somebody is there at both ends. Local staff get the room ready, volunteers prepare a session and students tell us what they want to cover next. We look for work that people on both sides can keep up.',
     href: '/initiatives',
-    action: 'See our initiatives',
+    action: 'Our initiatives',
   },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <section className={`wrap ${styles.intro}`}>
-        <div>
-          <p className="label">About Aram</p>
-          <h1 className="display">Why Aram exists</h1>
-        </div>
-        <p className="lead">Our parents stayed connected to Sri Lanka through people they knew. We started Aram so our generation could build those relationships for ourselves.</p>
-      </section>
-      <div className={styles.pair}>
-        <img src="/field/smile.webp" alt="Two women sharing a smile during an Aram workshop" fetchPriority="high" width="1280" height="720"/>
-        <img src="/field/road.webp" alt="Students walking uphill together on a road in Nanu Oya" width="1680" height="946"/>
-      </div>
-      <section className={`wrap ${styles.story}`}>
+      <Opening title="Why Aram exists" image="dinner" focus="45% 45%"
+        alt="Volunteers gather under the palms for a meal served on banana leaves at iGrow" jump="#story" action="How we got here" color="orchid">
+        Our parents stayed connected to Sri Lanka through people they knew. We started Aram so our generation could build those relationships for ourselves.
+      </Opening>
+      <section id="story" className={`wrap ${styles.story}`}>
         <h2 className="title">The places our parents left</h2>
         <Reveal className={styles.storyCopy}>
           <p>Many of our parents left the North, the East and the Hill Country of Sri Lanka during the war and the Tamil genocide. They built lives abroad, kept in touch with family and sent money home.</p>
@@ -63,7 +57,7 @@ export default function AboutPage() {
       <section className={`wrap ${styles.approach}`}>
         <div>
           <h2 className="title">How we work</h2>
-          <img loading="lazy" src="/field/planning.webp" alt="Volunteers talking through a proposal at a planning session in London" width="1680" height="946"/>
+          <img loading="lazy" src="/field/smile.webp" alt="Two women share a smile during a workshop" width="1680" height="946"/>
         </div>
         <div className={styles.methods}>
           {approach.map(({title, copy, href, action}, i) => (
@@ -94,7 +88,7 @@ export default function AboutPage() {
           </ol>
         </div>
       </section>
-      <NextStory href="/partners" label="Our partners" tone="purple">Meet the teams in Sri Lanka</NextStory>
+      <NextStory href="/trip" label="The Aram trip" tone="purple">Follow our journey through Sri Lanka</NextStory>
     </>
   );
 }

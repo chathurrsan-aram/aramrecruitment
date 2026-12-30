@@ -7,7 +7,10 @@ import { partners } from '../src/data/partners.js';
 import { files } from '../src/data/publications.js';
 import { roles } from '../src/data/roles.js';
 import activities from '../src/data/tripActivities.js';
-import { navigation, origin, pageMeta } from '../src/lib/site.js';
+import { places } from '../src/data/places.js';
+import { districts, project } from '../src/components/ui/map-utils.js';
+import { districtProjects } from '../src/data/districtProjects.js';
+import { navigation, resources, origin, pageMeta } from '../src/lib/site.js';
 
 function asset(path) {
   assert.match(path, /^\/(?!\/)/);
@@ -49,8 +52,9 @@ test('project clips have a still, a description and a valid MP4 container', () =
 });
 
 test('navigation leads to public pages with a shared preview image and canonical URL', () => {
-  unique(navigation.map(item => item.href));
-  for (const { href, label } of navigation) {
+  const menu = [...navigation, ...resources];
+  unique(menu.map(item => item.href));
+  for (const { href, label } of menu) {
     assert.ok(statSync(new URL('../src/app' + href + '/page.jsx', import.meta.url)).isFile());
     assert.doesNotMatch(href, /^\/(?:api|members|p1|ideas)(?:\/|$)/);
     const { alternates, openGraph, twitter } = pageMeta(href, label, label);
@@ -58,5 +62,30 @@ test('navigation leads to public pages with a shared preview image and canonical
     assert.equal(openGraph.url, href);
     assert.equal(openGraph.images[0].url, twitter.images[0]);
     asset(openGraph.images[0].url);
+  }
+});
+
+test('each of the 16 places has a visit note and a district on the Sri Lanka map', () => {
+  assert.equal(places.length, 16);
+  unique(places.map(item => item.name));
+  for (const { name, district, group, lon, lat, note } of places) {
+    assert.ok(['North', 'East', 'Hill Country'].includes(group), name);
+    assert.ok(districts.some(item => item.code === district), name);
+    assert.equal(districtProjects[district]?.status, 'active', name);
+    assert.ok(note?.trim(), name);
+    const [x, y] = project([lon, lat]);
+    assert.ok(x > 130 && x < 510 && y > 10 && y < 600, name);
+  }
+});
+
+test('the original film, research film and journey each have a local movie and poster', () => {
+  for (const [movie, poster] of [
+    ['/images/hero-home.mp4', 'hero'], ['/field/hero-mobile.mp4', 'hero'],
+    ['/field/research.mp4', 'hills'], ['/field/research-mobile.mp4', 'hills'],
+    ['/field/journey.mp4', 'journey'],
+  ]) {
+    const bytes = readFileSync(asset(movie));
+    assert.equal(bytes.toString('ascii', 4, 8), 'ftyp', movie);
+    asset('/field/' + poster + '.webp');
   }
 });

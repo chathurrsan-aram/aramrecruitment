@@ -1,0 +1,41 @@
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 11%;
+  padding-block: calc(.4 * var(--space));
+}
+.row:nth-child(even) > :nth-child(2) { grid-area: 1/2; }
+.path { position: absolute; width: 11%; inset: -1px auto 0 44.5%; pointer-events: none; }
+.path svg { width: 100%; height: 100%; }
+.trail { stroke: var(--purple); }
+.row:nth-child(even) .path { transform: scaleX(-1); }
+.path span {
+  position: absolute;
+  left: 70.6%;
+  top: 55%;
+  width: clamp(18px,1.5vw,28px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: var(--sun);
+  border: 3px solid var(--aubergine);
+  border-radius: 50%;
+}
+.path span .rays { position: absolute; width: 245%; height: auto; left: -75%; bottom: 124%; }
+.row:nth-child(even) .rays { transform: scaleX(-1); }
+:global([data-design="v2"]) .row { grid-template-columns: 40% 1fr; gap: 8%; }
+:global([data-design="v2"]) .row > :nth-child(2) { grid-area: 1/1; }
+:global([data-design="v2"]) .path { width: 6%; left: 41%; }
+@media (max-width: 740px) {
+  .row, :global([data-design="v2"]) .row { grid-template-columns: 100%; gap: 1.35rem; padding-block: 1.9rem; padding-left: 27px; }
+  .row:nth-child(even) > :nth-child(2) { grid-area: auto; }
+  .path, :global([data-design="v2"]) .path { left: -8px; width: 23px; }
+  .path span { width: 14px; border-width: 2px; }
+  :global([data-design="v2"]) .row { padding-left: 0; padding-block: 1.5rem; gap: 1rem; }
+  :global([data-design="v2"]) .path { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .path .trail, .path .rays { display: none; }
+  .path span { transform: none !important; }
+}

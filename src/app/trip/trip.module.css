@@ -1,35 +1,11 @@
-.open { background: #321950; color: var(--paper); }
-.intro { display: grid; grid-template-columns: 1fr 1.66fr; gap: 5.2vw; align-items: center; padding-block: clamp(76px,8.9vw,170px); }
-.intro > div > p:first-child { color: #d7bdfb; }
-.intro h1 { margin: .3em 0 .35em; font-size: clamp(3.7rem,7.3vw,8rem); letter-spacing: -.066em; }
-.intro p { max-width: 33ch; }
-.intro figure { align-self: center; margin-top: 48px; min-width: 0; }
-.jump { display: inline-flex; align-items: center; gap: 14px; min-height: 46px; margin-top: 1.5rem; font-weight: 560; }
-.jump svg { transition: transform .3s var(--ease); }
-.jump:hover svg { transform: translateY(4px); }
+.beyond { display: grid; grid-template-columns: 1fr 1.46fr; gap: 6vw; align-items: center; }
+.beyond, .archive { padding-block: var(--space); }
+.beyond p { max-width: 40ch; margin: 1.3rem 0 .85rem; }
+.beyond figure { padding-top: 32px; }
 .closure { background: var(--lilac); }
 .closure div, .archiveHead { display: flex; justify-content: space-between; gap: 1rem 2rem; align-items: center; }
 .closure div { padding-block: 25px; font-size: clamp(1.015rem,1.3vw,1.4rem); }
 .closure a { flex-shrink: 0; }
-.journal, .prepGrid, .archive { padding-block: var(--space); }
-.journal header { margin-bottom: clamp(38px,5vw,90px); }
-.journal header p { color: var(--purple); margin-bottom: 1.3rem; }
-.feature { display: grid; grid-template-columns: 1.55fr 1fr; gap: 7vw; align-items: center; }
-.feature + .feature { grid-template-columns: 1fr 1.45fr; margin-top: clamp(48px,7vw,120px); }
-.feature + .feature figure { grid-column: 2; grid-row: 1; }
-.feature img { width: 100%; aspect-ratio: 1.63; object-fit: cover; }
-.feature figcaption { color: var(--muted); font-size: .925rem; margin-top: 12px; }
-.feature h3, .steps h3 { font-size: clamp(1.95rem,3vw,3.4rem); font-weight: 640; letter-spacing: -.049em; line-height: 1.12; margin-bottom: .6em; }
-.copy { padding-bottom: 2rem; }
-.copy p, .steps p { font-size: clamp(1.065rem,1.31vw,1.4rem); line-height: 1.58; color: #4b4156; max-width: 47ch; }
-.copy p + p { margin-top: 1em; }
-.copy a, .steps a { margin-top: .95rem; }
-.prep { background: #f1edf7; }
-.prepGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; }
-.prepGrid h2 { max-width: 11ch; margin-bottom: .75em; }
-.prepGrid img { width: 100%; }
-.steps h3 { font-size: clamp(1.5rem,2.13vw,2.6rem); }
-.steps > div + div { margin-top: clamp(24px,2.4vw,42px); border-top: 1px solid #ccbedc; padding-top: clamp(24px,2.4vw,42px); }
 .archiveHead { margin-bottom: clamp(36px,4vw,84px); }
 .year { border-top: 1px solid var(--rule); }
 .year:last-child { border-bottom: 1px solid var(--rule); }
@@ -48,31 +24,16 @@
 .year[open] .yearContent { animation: reveal .5s var(--ease); }
 @keyframes reveal { from { transform: translateY(8px); opacity: .45; } }
 @media (max-width: 1050px) {
-  .intro { gap: 3.4vw; grid-template-columns: 1fr 1.36fr; }
-  .feature { grid-template-columns: 1.26fr 1fr; gap: 5vw; }
-  .feature + .feature { grid-template-columns: 1fr 1.23fr; }
-  .feature img { aspect-ratio: 1.08; }
   .closure p strong { display: block; }
   .yearContent { grid-template-columns: 20% 1fr 24%; }
   .year summary { grid-template-columns: 20% 1fr auto; }
 }
 @media (max-width:740px) {
-  .intro, .feature, .feature + .feature, .prepGrid, .yearContent { grid-template-columns: 100%; }
-  .intro { padding: 52px 0 30px; gap: 24px; }
-  .intro h1 { font-size: clamp(2.65rem,11.6vw,5rem); margin: .3em 0 .45em; }
-  .intro h1 br { display: none; }
-  .intro figure { margin: 0; }
-  .jump { margin-top: .6em; }
+  .beyond, .yearContent { grid-template-columns: 1fr; }
+  .beyond { gap: 24px; }
+  .beyond figure { padding-top: 0; }
   .closure div, .archiveHead { flex-direction: column; align-items: start; gap: 10px; }
   .closure div { padding-block: 28px 24px; }
-  .feature, .feature + .feature { gap: 23px; }
-  .feature + .feature figure { grid-column: auto; grid-row: auto; }
-  .feature img { aspect-ratio: 1.47; }
-  .feature figcaption { margin-top: 9px; font-size: .85rem; }
-  .copy { padding: 0; }
-  .feature h3 { font-size: 1.7rem; }
-  .prepGrid { gap: 38px; }
-  .prepGrid h2 { max-width: 15ch; }
   .year summary { grid-template-columns: 1fr auto; gap: 9px 16px; }
   .year time { font-size: 1.3rem; color: var(--purple); letter-spacing: -.03em; }
   .year summary svg { grid-column: 2; grid-row: 1/3; }

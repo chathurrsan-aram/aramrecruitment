@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import Opening from '@/components/site/Opening';
+import { ArrowUpRight } from 'lucide-react';
 import Film from '@/components/site/Film';
 import { NoteButton } from '@/components/join/JoinPanel';
 import { applicationEndpoint } from '@/lib/volunteer-application';
@@ -33,24 +34,11 @@ function TeamNote() {
 export default function JoinPage() {
   return (
     <>
-      <section className="wrap">
-        <div className={styles.invitation}>
-          <div>
-            <p className="label">Open roles &nbsp; / &nbsp; 2026–27</p>
-            <h1 className="display">Volunteer with Aram</h1>
-          </div>
-          <div className={styles.inviteCopy}>
-            <p className="lead">You can join from where you live. You don’t need to have been on a trip. See who you’d work with and how much time each role takes.</p>
-            <div className={styles.actions}>
-              <a className="button" href="#roles">See open roles <ArrowDown aria-hidden size={18} /></a>
-              <NoteButton><TeamNote /></NoteButton>
-            </div>
-          </div>
-        </div>
-        <div className={styles.portrait}>
-          <img src="/field/cohort.webp" alt="Aram volunteers gather for a rooftop group photograph in the evening sun" width="1280" height="720" fetchPriority="high" />
-        </div>
-      </section>
+      <Opening title="Volunteer with Aram" image="cohort" focus="50% 53%" color="purple"
+        alt="Aram volunteers gather for a rooftop photograph in the evening sun" jump="#roles" action="See open roles"
+        secondary={<NoteButton><TeamNote /></NoteButton>}>
+        You can join from where you live. You don’t need to have been on a trip. See who you’d work with and how much time each role takes.
+      </Opening>
       <RoleDirectory online={Boolean(applicationEndpoint())} />
       <section className={styles.questions} aria-label="Applying to Aram">
         <div className={`wrap ${styles.columns}`}>

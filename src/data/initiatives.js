@@ -99,6 +99,38 @@ const initiatives = [
     action: 'Read the partner’s account',
     href: 'https://empowerprojects.org/trinco',
   },
+  {
+    slug: 'aram-bridge',
+    anchor: 'aram-bridge',
+    title: 'Aram Bridge',
+    sector: 'education',
+    status: 'Student sponsorship',
+    region: 'Sri Lanka and the diaspora',
+    image: 'travel',
+    alt: 'A motorbike on a narrow road lined with palm trees at sunset',
+    caption: 'On the road with the Aram Bridge team.',
+    summary: 'Through Aram Bridge, people in the diaspora help cover the cost of a student’s education in Sri Lanka. We run the programme with Vanni Hope.',
+    heading: 'Support through the school year',
+    story: [
+      'School expenses carry on long after our two weeks in Sri Lanka. Aram Bridge gives people a way to help with those costs regularly from wherever they live.',
+      'We work with Vanni Hope and families in Sri Lanka to arrange support. Our team handles contributions and any contact between students and sponsors. Families decide what they’re comfortable sharing.',
+    ],
+    facts: [
+      ['Local partner', 'Vanni Hope'],
+      ['Purpose', 'Education costs'],
+      ['Contact', 'Through the Aram team'],
+    ],
+    processTitle: 'How sponsorship works',
+    steps: [
+      ['Start with the family', 'The team explains the programme and asks the family’s permission before a student takes part.'],
+      ['Arrange regular support', 'Sponsors contribute through Aram. Our team manages the payments so that families never have to share their financial details with sponsors.'],
+      ['Keep in touch safely', 'Any letters, updates or calls go through the team. A student can receive support without having to share their story publicly.'],
+    ],
+    more: 'Meet Vanni Hope',
+    closing: 'Our work with Vanni Hope extends beyond education. Read about the women’s groups and small businesses they work with in Sri Lanka.',
+    action: 'About our partner',
+    href: '/research?view=cards&type=partners&id=vanni-hope#entry-vanni-hope',
+  },
 ];
 
 export default initiatives;

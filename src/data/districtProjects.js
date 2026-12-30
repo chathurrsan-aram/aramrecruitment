@@ -6,8 +6,8 @@ export const districtProjects = {
   },
   KL: {
     status: "active",
-    projects: ["Learning and play", "Youth workshops"],
-    description: "In Kilinochchi, volunteers joined Serendip’s learning and play sessions. Teams also visited Tea Leaf Trust on the 2026 trip.",
+    projects: ["Learning and play", "Student hackathon"],
+    description: "In Kilinochchi, volunteers joined Serendip’s learning and play sessions. In July 2026, students built and demonstrated their ideas at a hackathon.",
   },
   MB: {
     status: "active",

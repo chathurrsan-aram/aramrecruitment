@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
-import { navigation, social } from '@/lib/site';
+import { navigation, resources, social } from '@/lib/site';
 import styles from './chrome.module.css';
 
 export default function Footer() {
@@ -21,7 +21,7 @@ export default function Footer() {
           </div>
           <nav aria-label="Explore">
             <p className="label">Explore</p>
-            {navigation.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+            {[...navigation, ...resources].map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}
           </nav>
           <nav aria-label="Get involved">
             <p className="label">Get involved</p>

@@ -99,7 +99,7 @@ export default function WorkIndex({ projects, activities }) {
   const workshops = activities.filter(visible);
   return (
     <div className="wrap">
-      <div className={styles.filters}>
+      <div id="projects" className={styles.filters}>
         <label>
           <span className="sr-only">Filter by sector</span>
           <select value={sector} onChange={event => setSector(event.target.value)}>
