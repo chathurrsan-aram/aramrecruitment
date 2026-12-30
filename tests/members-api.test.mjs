@@ -23,10 +23,10 @@ registerHooks({ resolve(specifier, context, nextResolve) {
   return nextResolve(specifier, context);
 } });
 
-const dashboard = await import('../src/app/api/members/dashboard/route.js');
-const login = await import('../src/app/api/members/login/route.js');
-const callback = await import('../src/app/members/auth/callback/route.js');
-const logout = await import('../src/app/members/logout/route.js');
+const dashboard = await import('../src/app/api/_members/dashboard/route.js');
+const login = await import('../src/app/api/_members/login/route.js');
+const callback = await import('../src/app/_members/auth/callback/route.js');
+const logout = await import('../src/app/_members/logout/route.js');
 
 function environment() {
   const env = { cookies: [], clients: 0, loads: [], reads: [], saves: [], otp: [], state: createSeedState(), conflict: false,
