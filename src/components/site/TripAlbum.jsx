@@ -6,10 +6,10 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import styles from './album.module.css';
 
 const frames = [
-  { file: 'rickshaw', caption: 'Between visits, 2026', alt: 'Two Aram volunteers sharing a tuk-tuk ride', position: '52%' },
+  { file: 'road', caption: 'Nanu Oya, Hill Country', alt: 'A group walks together on a winding green road in the hills', position: '63%' },
   { file: 'judge', caption: 'Tea Leaf Trust, Nanu Oya', alt: 'Students discussing their business plan with an Aram volunteer', position: '63%' },
   { file: 'meal', caption: 'Setting out lunch, 2026', alt: 'Serving a shared meal on a long banana leaf', position: '30%' },
-  { file: 'football', caption: 'On the pitch, 2026', alt: 'Two volunteers on the touchline of a football pitch', position: '12%' },
+  { file: 'friends', caption: 'After the presentations', alt: 'Friends celebrating together in a classroom', position: '50%' },
 ];
 
 export default function TripAlbum() {

@@ -33,7 +33,7 @@
 .data p, .noMatch p { margin-top: .52em; font-size: clamp(1rem,1.19vw,1.34rem); color: var(--muted); }
 .row svg { transition: transform .42s var(--ease); }
 .row:hover { color: var(--purple); }
-.row:hover svg { transform: translate(3px,-3px); }
+.row:hover svg { transform: translateX(4px); }
 .noMatch { border-top: 1px solid var(--rule); padding-block: 3rem; }
 .noMatch button { margin-top: 1.85rem; }
 @media (max-width:1000px) {

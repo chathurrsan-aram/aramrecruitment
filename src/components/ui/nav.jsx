@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ArrowRight, X } from 'lucide-react';
+import { ArrowRight, X } from 'lucide-react';
 import { navigation } from '@/lib/site';
 import styles from './chrome.module.css';
 
@@ -70,7 +70,7 @@ function Menu() {
 
 export default function Navbar() {
   const pathname = usePathname();
-  const overlay = pathname === '/';
+  const overlay = pathname === '/' || pathname === '/research';
   const bar = useRef(null);
 
   useEffect(() => {
@@ -99,7 +99,7 @@ export default function Navbar() {
         </nav>
         <div className={styles.actions}>
           <Link href="/join" className={`button ${styles.join}`} aria-current={pathname === '/join' ? 'page' : undefined}>
-            Join Aram <ArrowUpRight size={18} aria-hidden="true"/>
+            Join Aram <ArrowRight size={18} aria-hidden="true"/>
           </Link>
           <Menu key={pathname}/>
         </div>

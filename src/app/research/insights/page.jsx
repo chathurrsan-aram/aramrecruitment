@@ -48,7 +48,7 @@ export default function InsightsPage() {
         <section className={`wrap ${styles.locations}`}>
           <h2>Places in the essay</h2>
           {locations.map(({name, district, area, text}) => (
-            <Link key={district} href={`/research?view=map&district=${district}`}>
+            <Link key={district} href={`/research?view=map&district=${district}&place=${encodeURIComponent(name)}`}>
               <div><span className="label">{area}</span><h3>{name}</h3></div>
               <p>{text}</p>
               <ArrowRight aria-hidden="true" size={28} strokeWidth={1.55}/>

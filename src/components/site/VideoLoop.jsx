@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import styles from './video-loop.module.css';
 
 /** Silent, decorative footage. A pause is remembered when the clip leaves the screen. */
-export default function VideoLoop({ src, mobileSrc, poster, label, start = 0, className = '' }) {
+export default function VideoLoop({ src, mobileSrc, poster, label, description, start = 0, className = '' }) {
   const player = useRef(null);
+  const detail = useId();
   const progress = useRef(null);
   const toggle = useRef(null);
   const [playing, setPlaying] = useState(false);
@@ -54,9 +55,9 @@ export default function VideoLoop({ src, mobileSrc, poster, label, start = 0, cl
       update();
     };
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+      visible = entry.isIntersecting && entry.intersectionRatio >= .18;
       update();
-    }, { threshold: .01 });
+    }, { threshold: .18 });
     observer.observe(media.parentElement);
     media.addEventListener('loadedmetadata', restart);
     media.addEventListener('ended', restart);
@@ -80,13 +81,14 @@ export default function VideoLoop({ src, mobileSrc, poster, label, start = 0, cl
       <video ref={player} aria-hidden="true" playsInline muted preload="none" poster={poster}
         onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
         onError={() => setFailed(true)} />
+      {description && <span className="sr-only" id={detail}>{description}</span>}
       {!failed && (
         <button type="button" aria-label={`${playing ? 'Pause' : 'Play'} ${label}`}
-          className={styles.control} onClick={() => toggle.current?.()}>
+          aria-describedby={description ? detail : undefined} className={styles.control} onClick={() => toggle.current?.()}>
           <svg viewBox="0 0 52 52" fill="none" aria-hidden="true" className={styles.clock}>
             <circle cx="26" cy="26" r="24.5" stroke="currentColor" strokeOpacity=".45"/>
-            <circle cx="26" cy="26" r="24.5" stroke="currentColor" strokeWidth="2" pathLength="1"
-              strokeDasharray="1" strokeDashoffset="1" ref={progress}/>
+            {start > 0 && <circle cx="26" cy="26" r="24.5" stroke="currentColor" strokeWidth="2" pathLength="1"
+              strokeDasharray="1" strokeDashoffset="1" ref={progress}/> }
           </svg>
           {playing ? <Pause size={15} fill="currentColor" aria-hidden="true"/> : <Play size={15} fill="currentColor" aria-hidden="true"/>}
         </button>

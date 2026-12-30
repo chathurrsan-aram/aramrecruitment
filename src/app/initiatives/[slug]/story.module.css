@@ -18,7 +18,9 @@
 .origin dt { color: var(--muted); font-size: .9em; }
 .origin dd { font-weight: 600; margin-top: .2em; }
 .process { background: var(--aubergine); color: var(--paper); }
-.process h2 { position: sticky; top: calc(var(--nav-h) + 46px); font-size: clamp(2.45rem,4.7vw,5.4rem); }
+.key { position: sticky; top: calc(var(--nav-h) + 46px); }
+.steps ol { position: relative; }
+.process h2 { font-size: clamp(2.45rem,4.7vw,5.4rem); }
 .process li { display: grid; grid-template-columns: 12% 1fr; }
 .process li + li { border-top: 1px solid #ffffff47; margin-top: 2.5rem; padding-top: 2.5rem; }
 .process li > span { color: var(--orchid); font-size: 1.15rem; font-weight: 600; }
@@ -44,10 +46,33 @@
   .origin dl { max-width: none; }
   .origin dl div { padding-block: 1em; }
   .steps { gap: 42px; }
-  .process h2 { position: static; }
+  .key { position: static; }
   .process li { gap: 14px; grid-template-columns: auto 1fr; }
   .process li + li { margin-top: 24px; padding-top: 24px; }
   .process li > span { font-size: 1rem; line-height: 1.7; }
   .more { gap: 22px; }
   .more h2 { margin-bottom: 0; }
+}
+
+.process[data-kind="pen-pal"] { background: #f4eff9; color: var(--aubergine); }
+.process[data-kind="microcredit"] { background: var(--lilac); color: var(--aubergine); }
+.process:is([data-kind="pen-pal"],[data-kind="microcredit"]) li + li { border-color: #32164f45; }
+.process:is([data-kind="pen-pal"],[data-kind="microcredit"]) li > span { color: var(--purple); }
+.process:is([data-kind="pen-pal"],[data-kind="microcredit"]) p { color: var(--ink); }
+.letter { width: 100%; display: block; margin-top: clamp(36px,4vw,78px); }
+.progress { margin-top: 2.4rem; aspect-ratio: 600 / 420; }
+.progress svg > g { transition: opacity .35s var(--ease); }
+.process[data-kind="microcredit"] .steps { grid-template-columns: 1fr 1.08fr; }
+@media (max-height:740px) and (min-width:741px) {
+  .key { top: calc(var(--nav-h) + 24px); }
+  .letter, .progress { max-width: 55vh; margin: 26px auto 0; }
+}
+@media (max-width:740px) {
+  .letter, .progress { max-width: 435px; margin: 24px auto 0; }
+  .process[data-kind="microcredit"] .steps { grid-template-columns: 100%; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .progress svg > g { opacity: 1; stroke-width: 3.5; }
+  .progress svg > circle[r="8"] { display: none; }
 }

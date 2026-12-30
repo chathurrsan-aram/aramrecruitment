@@ -17,6 +17,7 @@ const labels = {
   BC: [424, 325, 487, 301],
   AP: [444, 386, 502, 388],
   NW: [311, 427, 168, 428],
+  BD: [360, 422, 472, 447],
 };
 const statuses = { active: 'Fieldwork', planned: 'Planned', other: 'No record' };
 const width = 640;
@@ -77,20 +78,31 @@ function Callout({ district }) {
   );
 }
 
-export default function SriLankaMap({ shapes, district, area, preview, onSelect, onReset }) {
+function TownMarker({ name, x, y, scale }) {
+  return (
+    <g aria-hidden="true" className={styles.marker} transform={`translate(${x} ${y}) scale(${1 / scale})`}>
+      <circle r="13" fill="#32164f" stroke="white" strokeWidth="3"/>
+      <circle r="4" fill="#ffc34d"/>
+      <text y="43" textAnchor="middle">{name}</text>
+    </g>
+  );
+}
+
+export default function SriLankaMap({ shapes, district, area, town, preview, onSelect, onReset }) {
   const map = useRef(null);
   const drag = useRef(null);
   const [hover, setHover] = useState('');
   const [focus, setFocus] = useState('');
   const [zoom, setZoom] = useState(null);
   const reduced = useReducedMotion();
-  const scope = district?.code || area?.id || '';
+  const scope = town?.name || district?.code || area?.id || '';
   if (zoom && zoom.scope !== scope) setZoom(null);
   const level = zoom?.level ?? (district ? 2 : 0);
   const highlightedRegion = preview || area?.id;
   const scale = scales[level];
   const centre = shapes.find(shape => shape.code === district?.code);
-  const initialView = framing(centre?.x ?? width / 2, centre?.y ?? height / 2, scale);
+  const [x, y] = town ? project([town.lon, town.lat]) : [centre?.x ?? width / 2, centre?.y ?? height / 2];
+  const initialView = framing(x, y, scale);
   const box = useMotionValue(initialView);
   const current = districts.find(item => item.code === (focus || hover)) || district;
 
@@ -203,6 +215,7 @@ export default function SriLankaMap({ shapes, district, area, preview, onSelect,
             </g>
           );
         })}
+        {town && level > 0 && <TownMarker name={town.name} x={x} y={y} scale={scale}/>}
       </motion.svg>
       <div className={styles.zoom} role="group" aria-label="Map controls">
         <button type="button" aria-label="Zoom out" disabled={!level} onClick={() => changeLevel(-1)}><Minus size={18}/></button>

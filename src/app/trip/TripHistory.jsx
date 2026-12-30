@@ -10,7 +10,7 @@ const trips = [
   {
     year: '2026',
     title: 'From the hills to the coast',
-    text: 'From 4 to 19 July, 33 volunteers worked with partners across Sri Lanka. Teams visited Tea Leaf Trust centres in Nanu Oya, Batticaloa, Trincomalee, Kilinochchi and Jaffna. Students developed business ideas in the Upcountry Apprentice challenge and took part in an AI hackathon.',
+    text: 'From 4 to 19 July, 33 volunteers worked with partners across Sri Lanka. We started at three Tea Leaf Trust centres in the Hill Country, then travelled east to Batticaloa and Trincomalee and north through Vavuniya and Kilinochchi to Jaffna.',
     note: 'The guide is an archive of the original plans. Applications have closed.',
     report: files.guide2026,
     label: '2026 trip guide (PDF)',
@@ -19,8 +19,8 @@ const trips = [
   },
   {
     year: '2025',
-    title: 'Two teams, seven districts',
-    text: 'Over 15 days, 45 volunteers travelled in two groups. Sessions ranged from building robots to drawing a Tree of Life. Students also wrote letters for pupils at a Tamil school in the UK, starting the Pen Pal pilot.',
+    title: 'Working in two teams',
+    text: 'Over 15 days, 45 volunteers travelled in two groups. Tea Leaf Trust hosted the first Apprentice business challenge and volunteers spent two days with local businesses in Mannar. Students also began a letter exchange with a Tamil school in the UK.',
     href: '/initiatives/pen-pal-project',
     label: 'Follow the letters',
     image: 'letters',

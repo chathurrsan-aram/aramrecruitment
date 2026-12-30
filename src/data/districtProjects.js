@@ -11,8 +11,8 @@ export const districtProjects = {
   },
   MB: {
     status: "active",
-    projects: ["Pen Pal pilot", "Community visits"],
-    description: "Mannar features in the trip records for community visits and the completed Pen Pal pilot.",
+    projects: ["Business advice", "Community visits"],
+    description: "In 2025, volunteers spent two days with local businesses in Mannar.",
   },
   VA: {
     status: "active",
@@ -50,9 +50,9 @@ export const districtProjects = {
     description: "The team has discussed reaching out to estate communities in Kandy to learn whether work with teachers in Maskeliya could be useful here.",
   },
   BD: {
-    status: "planned",
-    projects: ["Ohiya Tourism Pilot"],
-    description: "In Ohiya the team discussed how visitors to Horton Plains might support work for local families. The tourism pilot remains a proposal.",
+    status: "active",
+    projects: ["Water tank restoration", "Tourism proposal"],
+    description: "In 2024, Aram helped fund the restoration of Ohiya’s water tank. A separate idea to create jobs through tourism around Horton Plains remains a proposal.",
   },
 };
 

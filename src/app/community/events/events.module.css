@@ -27,3 +27,13 @@
   .workshop figure img { aspect-ratio: 1.68; }
   .workshop figcaption { font-size: .84rem; margin-top: 9px; }
 }
+
+.upcoming[data-empty=true] { padding-block: clamp(36px,4.3vw,80px); align-items: center; }
+.upcoming[data-empty=true] h2 { font-size: clamp(2rem,3.45vw,4.25rem); }
+.upcoming[data-empty=true] a { margin-top: .35rem; }
+@media (min-width:1100px) {
+  .upcoming[data-empty=true] { grid-template-columns: 1fr 1.8fr; gap: 3.8vw; }
+  .upcoming[data-empty=true] > div { display: flex; align-items: center; gap: 2.2vw; justify-content: space-between; }
+  .upcoming[data-empty=true] p { font-size: clamp(1.06rem,1.28vw,1.4rem); max-width: 33ch; }
+  .upcoming[data-empty=true] a { flex: none; margin: 0; }
+}

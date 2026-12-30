@@ -17,4 +17,4 @@
 .clock { position: absolute; inset: 0; width: 100%; transform: rotate(-90deg); }
 .clock circle { transition: stroke-dashoffset .26s linear; }
 .control:hover { background: var(--purple); }
-@media (prefers-reduced-motion:reduce) { .clock circle:last-child { visibility: hidden; } }
+@media (prefers-reduced-motion:reduce) { .clock circle:nth-child(2) { visibility: hidden; } }

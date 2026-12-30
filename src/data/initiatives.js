@@ -74,7 +74,7 @@ const initiatives = [
     status: 'Partner programme',
     region: 'Eastern Province',
     partner: 'Vanni Hope',
-    caption: 'Loan repayments return to the same community fund.',
+    caption: 'The example below comes from Trincomalee district, on Sri Lanka’s east coast.',
     summary: 'Vanni Hope works with local groups to lend money for small businesses. As members repay their loans, the same money becomes available to another household.',
     heading: 'Who decides where the money goes?',
     story: [

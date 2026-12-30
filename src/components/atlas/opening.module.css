@@ -1,0 +1,126 @@
+.opening {
+  --film-edge: max(34px, 6svh);
+  position: relative;
+  isolation: isolate;
+  min-height: max(630px,100svh);
+  display: grid;
+  place-items: center;
+  grid-template-rows: 1fr auto;
+  text-align: center;
+  color: white;
+  background: #201b29;
+}
+.parallax {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  --video-size: 54px;
+  --video-right: var(--edge);
+  --video-bottom: var(--film-edge);
+}
+.film { height: 100%; }
+.film video { object-position: 48% center; }
+.film::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #0e0918b8, #110c1a63 18%, #130e2288 33%, #130e229a 50%, #190f28a1 70%, #1a082ec4);
+  pointer-events: none;
+}
+.intro { padding-block: calc(var(--nav-h) + 5svh) 62px; position: relative; z-index: 1; }
+.intro h1 {
+  font: 700 clamp(3.6rem, 6.5vw, 7.75rem)/1.04 var(--sans);
+  letter-spacing: -.06em;
+}
+.intro h1 span { color: #e3cbff; white-space: nowrap; }
+.intro p {
+  width: min(100%, 52ch);
+  font-size: clamp(1.1rem, 1.54vw, 1.53rem);
+  line-height: 1.48;
+  letter-spacing: -.022em;
+  font-weight: 460;
+  text-wrap: balance;
+  margin: clamp(22px,3.15svh,38px) auto clamp(29px,4.5svh,54px);
+}
+.intro form { text-align: left; width: min(100%, 30rem); margin-inline: auto; }
+.intro input {
+  background-color: #15112460;
+  border: 1px solid #ffffffa3;
+  border-radius: 5px;
+  min-height: 56px;
+  padding: 10px 52px;
+  backdrop-filter: blur(16px);
+  font-weight: 460;
+}
+.intro input::placeholder { color: #fffffff2; opacity: 1; }
+.intro form > svg { left: 18px; z-index: 1; }
+.intro form > button { right: 6px; }
+.intro form ul { color: var(--ink); top: calc(100% + 5px); }
+.ways {
+  position: relative;
+  margin-bottom: var(--film-edge);
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.75vw, 46px);
+}
+.ways a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  font-weight: 590;
+  letter-spacing: -.01em;
+  min-height: 54px;
+}
+.ways a:first-child { background: #7047aa; border-color: #ffffff47; }
+.ways a:first-child:hover { color: var(--aubergine); background: white; }
+.ways a:last-child:hover { color: #ebd8ff; }
+.ways a svg:last-child { transition: transform .32s var(--ease); }
+.ways a:hover svg:last-child { transform: translateY(3px); }
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline: view()) {
+    .opening { view-timeline-name: --research; }
+    .film video {
+      animation: drift 1s linear both;
+      animation-timeline: --research;
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes drift { to { transform: translateY(14%); } }
+  }
+  .intro h1, .intro p, .intro form, .ways { animation: arrive .8s var(--swift) backwards; }
+  .intro p { animation-delay: .08s; }
+  .intro form { animation-delay: .16s; }
+  .ways { animation-delay: .24s; }
+  .ways a:first-child svg:last-child { animation: descend 1.9s var(--ease) .9s 2; }
+  @keyframes descend { 0%,100% { transform: none; } 40% { transform: translateY(4px); } }
+  @keyframes arrive { from { opacity: .25; transform: translateY(16px); } }
+}
+@media (max-width: 740px) {
+  .opening { --film-edge: max(24px, 4.7svh); }
+  .intro { padding-block: calc(var(--nav-h) + 52px) 38px; }
+  .intro h1 { font-size: clamp(3.15rem, 13.45vw, 4.45rem); }
+  .intro h1 span { display: block; }
+  .intro p { font-size: clamp(1.045rem,4.45vw,1.18rem); max-width: 39ch; }
+  .intro input { padding-inline: 43px; font-size: 1rem; }
+  .intro form > svg { left: 14px; }
+  .intro form > button { right: 0; }
+  .parallax { --video-size: 46px; }
+  .ways { flex-direction: column; gap: 4px; }
+  .ways a:last-child { min-height: 46px; font-size: .935rem; }
+  .film::after { background: linear-gradient(#10091ec9, #120c204a 18%, #110a1eae 40%, #180a2bc2 100%); }
+}
+@media (max-width: 370px) {
+  .intro h1 { font-size: 2.94rem; }
+  .intro input { padding-inline: 36px 42px; }
+  .intro form > svg { left: 11px; width: 17px; }
+  .parallax { --video-right: 12px; }
+}
+@media (max-height: 570px) and (orientation:landscape) {
+  .opening { min-height: 520px; }
+  .film::after { background: linear-gradient(#0e0918ba, #130e2292 25%, #110d18a3 48%, #1a082ea6); }
+  .ways { flex-direction: row; }
+  .intro h1 span { display: inline; }
+  .intro h1 { font-size: 3rem; }
+  .intro p { max-width: 52ch; }
+  .intro { padding-block: 108px 48px; }
+}

@@ -32,9 +32,9 @@ export default function AboutPage() {
       <section className={`wrap ${styles.intro}`}>
         <div>
           <p className="label">About Aram</p>
-          <h1 className="display">It started in a group chat.</h1>
+          <h1 className="display">Why Aram exists</h1>
         </div>
-        <p className="lead">A few friends in the UK wanted to get to know Sri Lanka for themselves. Four trips later, our group includes students and young professionals across the Tamil diaspora.</p>
+        <p className="lead">Our parents stayed connected to Sri Lanka through people they knew. We started Aram so our generation could build those relationships for ourselves.</p>
       </section>
       <div className={styles.pair}>
         <img src="/field/smile.webp" alt="Two women sharing a smile during an Aram workshop" fetchPriority="high" width="1280" height="720"/>
@@ -43,10 +43,10 @@ export default function AboutPage() {
       <section className={`wrap ${styles.story}`}>
         <h2 className="title">The places our parents left</h2>
         <Reveal className={styles.storyCopy}>
-          <p>Many of our parents left the North, the East and the Hill Country of Sri Lanka during the war. They built lives abroad, kept in touch with family and sent money home.</p>
+          <p>Many of our parents left the North, the East and the Hill Country of Sri Lanka during the war and the Tamil genocide. They built lives abroad, kept in touch with family and sent money home.</p>
           <p>We grew up knowing the names of towns and villages. We could picture the roads our parents walked to school. But how many of us knew anyone our age walking those roads today?</p>
           <p>In January 2023, a group of us started planning a trip. We wanted to meet other young people, find out what they cared about and see what we could work on together.</p>
-          <p>That group became the Aram Initiative, the youth arm of <a href="https://tamilaid.org/">Tamil Aid</a>, a registered UK charity. Today Aram has about 150 members and more than 600 people have donated to our work.</p>
+          <p>That group became the Aram Initiative, the youth arm of <a href="https://tamilaid.org/">Tamil Aid</a>, a registered UK charity. Today our community includes young people in Sri Lanka and across the Tamil diaspora.</p>
         </Reveal>
       </section>
       <section className={styles.name}>

@@ -44,7 +44,7 @@
 @media (hover:hover) {
   .feature:hover img { transform: scale(1.045); }
   :is(.feature,.partner):hover h3 { color: var(--purple); }
-  :is(.feature,.partner):hover svg { transform: translate(4px,-4px); }
+  :is(.feature,.partner):hover svg { transform: translateX(5px); }
 }
 .geography { background: #3b205d; color: var(--paper); }
 .geoGrid { display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: 4vw; padding-block: clamp(65px,7.5vw,138px); }

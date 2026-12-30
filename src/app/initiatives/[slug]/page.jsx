@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import initiatives from '@/data/initiatives';
 import { pageMeta } from '@/lib/site';
 import ProjectMedia from '@/components/initiatives/ProjectMedia';
-import Reveal from '@/components/site/Reveal';
+import EasternProvince from '@/components/initiatives/EasternProvince';
+import Process from './Process';
 import NextStory from '@/components/site/NextStory';
 import styles from './story.module.css';
 
@@ -41,7 +42,9 @@ export default async function InitiativePage({ params }) {
               <p className={styles.region}>{project.region}</p>
             </div>
             <figure>
-              <div className={styles.media}><ProjectMedia project={project} priority/></div>
+              <div className={styles.media}>
+                {project.anchor === 'microcredit' ? <EasternProvince/> : <ProjectMedia project={project} priority story/>}
+              </div>
               <figcaption>{project.caption}</figcaption>
             </figure>
           </header>
@@ -55,19 +58,7 @@ export default async function InitiativePage({ params }) {
             </dl>
           </section>
         </div>
-        <section className={styles.process}>
-          <div className={`wrap ${styles.steps}`}>
-            <div><h2 className="title">{project.processTitle}</h2></div>
-            <ol>
-              {project.steps.map(([title, explanation], i) => (
-                <li key={title}>
-                  <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                  <Reveal><h3>{title}</h3><p>{explanation}</p></Reveal>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <Process kind={project.anchor} title={project.processTitle} steps={project.steps}/>
         <section className={`wrap ${styles.more}`}>
           <h2>{project.more}</h2>
           <div>

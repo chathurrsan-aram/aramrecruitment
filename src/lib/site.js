@@ -28,8 +28,8 @@ export function pageMeta(path, title, description) {
       url: path,
       title: path === '/' ? title : title + ' | Aram',
       description,
-      images: [{ url: '/field/aram-share.jpg', width: 1200, height: 630, alt: 'The Aram Initiative' }],
+      images: [{ url: '/field/aram-initiative.jpg', width: 1200, height: 630, alt: 'The Aram Initiative' }],
     },
-    twitter: { card: 'summary_large_image', title, description, images: ['/field/aram-share.jpg'] },
+    twitter: { card: 'summary_large_image', title, description, images: ['/field/aram-initiative.jpg'] },
   };
 }

@@ -125,6 +125,7 @@
   border-color: transparent;
 }
 .overlay:not([data-scrolled]) .bar > .logo img { filter: brightness(0) invert(1); }
+.overlay:not([data-scrolled]) .desktop a[aria-current] { color: white; }
 .overlay:not([data-scrolled]) .desktop a:hover { color: #e5d3ff; }
 .overlay:not([data-scrolled]) .join { background: #704ca2; }
 .overlay:not([data-scrolled]) .join:hover { background: var(--paper); color: var(--purple); }
@@ -140,3 +141,5 @@
   .footBody { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .join { font-size: min(.905rem, 4.4vw); }
 }
+
+@media (scripting:none) { .overlay { position: relative; } }

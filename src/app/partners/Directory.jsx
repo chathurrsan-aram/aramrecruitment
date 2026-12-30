@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronDown, Search } from 'lucide-react';
+import { ArrowRight, ChevronDown, Search } from 'lucide-react';
 import { partners } from '@/data/partners';
 import { regions } from '@/data/regions';
 import { sectors } from '@/data/sectors';
@@ -74,7 +74,7 @@ export default function Directory() {
                 <p>{partner.oneLiner}</p>
               </div>
               <p className={styles.subject}>{partner.subject}</p>
-              <ArrowUpRight size={27} strokeWidth={1.6} aria-hidden="true"/>
+              <ArrowRight size={27} strokeWidth={1.6} aria-hidden="true"/>
             </Link>
           </li>
         ))}

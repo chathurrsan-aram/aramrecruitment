@@ -23,7 +23,7 @@ export default function EventsPage() {
         <img fetchPriority="high" src="/field/workshop-table.webp" width="1454" height="582"
           alt="Small groups talking around a table at Aram’s London workshop on Tamil identity"/>
       </header>
-      <section className={`wrap ${styles.upcoming}`} id="upcoming">
+      <section className={`wrap ${styles.upcoming}`} data-empty={!events.length} id="upcoming">
         <h2>Upcoming events</h2>
         {events.length ? (
           <div>
@@ -38,7 +38,7 @@ export default function EventsPage() {
           </div>
         ) : (
           <div>
-            <p className="lead">We haven’t announced our next date yet. We’ll post the details here and on Instagram.</p>
+            <p className="lead">We’ll post our next date here and on Instagram once it’s confirmed.</p>
             <a className="text-link" href={instagram.href}>Follow @aram.initiative <ArrowUpRight size={18}/></a>
           </div>
         )}

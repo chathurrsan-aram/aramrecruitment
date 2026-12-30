@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import TripAlbum from '@/components/site/TripAlbum';
 import Masthead from '@/components/site/Masthead';
 import NextStory from '@/components/site/NextStory';
@@ -47,7 +47,7 @@ function Work() {
           <Link className={styles.feature} href="/initiatives/virtual-mentorship">
             <div><img loading="lazy" src="/field/mentorship.webp" width="886" height="568" alt="A volunteer setting up a projector for a virtual mentorship call"/></div>
             <span className="label">Weekly since 2024</span>
-            <h3>Virtual Mentorship <ArrowUpRight aria-hidden="true"/></h3>
+            <h3>Virtual Mentorship <ArrowRight aria-hidden="true"/></h3>
             <p>A laptop, a projector and a regular time to meet. Mentors in the diaspora run weekly sessions with young people in Sri Lanka.</p>
           </Link>
         </Reveal>
@@ -55,7 +55,7 @@ function Work() {
           <Link className={styles.feature} href="/initiatives/pen-pal-project">
             <div><img loading="lazy" src="/field/letters.webp" width="1248" height="702" alt="A blue pen moving across a fresh page in a notebook"/></div>
             <span className="label">Completed pilot · 2025</span>
-            <h3>Pen Pal Project <ArrowUpRight aria-hidden="true"/></h3>
+            <h3>Pen Pal Project <ArrowRight aria-hidden="true"/></h3>
             <p>Children in Sri Lanka and the UK wrote to each other in Tamil. Practising the language meant writing to a friend.</p>
           </Link>
         </Reveal>
@@ -63,7 +63,7 @@ function Work() {
       <Link className={styles.partner} href="/initiatives/microcredit-eastern-province">
         <span className="label">Partner programme</span>
         <h3>Vanni Hope’s revolving fund</h3>
-        <ArrowUpRight size={30} strokeWidth={1.6} aria-hidden="true"/>
+        <ArrowRight size={30} strokeWidth={1.6} aria-hidden="true"/>
       </Link>
     </section>
   );
@@ -119,7 +119,7 @@ export default function HomePage() {
       <Work/>
       <Geography/>
       <Writing/>
-      <NextStory href="/join" label="Join Aram" tone="sun">Volunteer with Aram</NextStory>
+      <NextStory href="/join" label="2026–27 roles" tone="sun">Volunteer with Aram</NextStory>
     </>
   );
 }
