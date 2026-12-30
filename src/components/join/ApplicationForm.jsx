@@ -251,7 +251,12 @@ export default function ApplicationForm({ online, fromProfile, draft, setDraft, 
           <a href="mailto:hello@aram.org.uk">hello@aram.org.uk</a> with your preferred roles and answers.
         </p>
       )}
-      {online && <p>Submitting again with the same email replaces your previous application. Include every role you want to apply for.</p>}
+      {online && (
+        <div>
+          <p>We keep your answers in a private Google Sheet to review your application and contact you about volunteering.</p>
+          <p>Submitting again with the same email replaces your previous application. Include every role you want to apply for.</p>
+        </div>
+      )}
       {emailDraft ? (
         <div className={styles.byEmail}>
           <label htmlFor="email-copy">Copy your answers into an email to <a href="mailto:hello@aram.org.uk?subject=Aram%20volunteer%20application">hello@aram.org.uk</a>. Nothing has been sent yet.</label>

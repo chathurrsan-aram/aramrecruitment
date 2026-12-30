@@ -43,8 +43,8 @@
   margin: clamp(22px,3.15svh,38px) auto clamp(29px,4.5svh,54px);
 }
 .intro form { text-align: left; width: min(100%, 30rem); margin-inline: auto; }
-.intro input {
-  background-color: #15112460;
+.intro form input {
+  background-color: #15112482;
   border: 1px solid #ffffffa3;
   border-radius: 5px;
   min-height: 56px;
@@ -52,7 +52,7 @@
   backdrop-filter: blur(16px);
   font-weight: 460;
 }
-.intro input::placeholder { color: #fffffff2; opacity: 1; }
+.intro form input::placeholder { color: #fff; opacity: 1; }
 .intro form > svg { left: 18px; z-index: 1; }
 .intro form > button { right: 6px; }
 .intro form ul { color: var(--ink); top: calc(100% + 5px); }
@@ -101,7 +101,7 @@
   .intro h1 { font-size: clamp(3.15rem, 13.45vw, 4.45rem); }
   .intro h1 span { display: block; }
   .intro p { font-size: clamp(1.045rem,4.45vw,1.18rem); max-width: 39ch; }
-  .intro input { padding-inline: 43px; font-size: 1rem; }
+  .intro form input { padding-inline: 43px; font-size: 1rem; }
   .intro form > svg { left: 14px; }
   .intro form > button { right: 0; }
   .parallax { --video-size: 46px; }
@@ -111,7 +111,7 @@
 }
 @media (max-width: 370px) {
   .intro h1 { font-size: 2.94rem; }
-  .intro input { padding-inline: 36px 42px; }
+  .intro form input { padding-inline: 36px 42px; }
   .intro form > svg { left: 11px; width: 17px; }
   .parallax { --video-right: 12px; }
 }

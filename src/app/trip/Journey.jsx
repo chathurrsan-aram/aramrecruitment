@@ -10,7 +10,7 @@ import styles from './journey.module.css';
 // up. The coastline uses the same projection as the field notes.
 const stages = [
   {
-    id: 'arrival', date: '4 July', pin: [188, 431], label: [10, 430], name: 'Colombo',
+    id: 'arrival', date: '4 July', pin: [203, 431], label: [10, 430], name: 'Colombo',
     title: 'First stop, Colombo',
     story: 'Thirty-three of us met in Colombo, piled onto the coach and headed for Nuwara Eliya. The next morning we’d be working with teams of students, each with three days to set up a business.',
     image: 'coach-window', alt: 'A volunteer looking out of a coach window',
@@ -19,7 +19,7 @@ const stages = [
     id: 'hills', date: '5–7 July', pin: [319, 429], label: [626, 480], name: 'Hill Country',
     title: 'Three days to start a business',
     story: 'In Nanu Oya, Ragala and Tawalantenne, Tea Leaf Trust students put together a budget. The next day, they had to find customers at a fair. Some made adverts, others put on little plays. On the third day, the finalists pitched their ideas to a panel.',
-    line: 'M188 431 C217 411 230 417 254 406 S288 411 319 429',
+    line: 'M203 431 C220 411 230 417 254 406 S288 411 319 429',
     image: 'joy', alt: 'Students applauding beside their stall at the business fair',
     href: '/initiatives#apprentice', link: 'Inside the Apprentice challenge',
   },
@@ -35,7 +35,7 @@ const stages = [
     id: 'trincomalee', date: '10–12 July', pin: [383, 212], label: [630, 196], name: 'Trincomalee',
     title: 'A weekend in Trincomalee',
     story: 'At the HOPE Autism Centre, local Leo Club volunteers paired up with children to practise everyday skills. One table was covered in paper cut-outs of food. At another, children went through the steps of washing their hands. Other volunteers joined women’s groups for a workshop under the trees.',
-    line: 'M444 327 C403 310 429 265 397 241 Q381 228 383 212',
+    line: 'M444 327 C394 310 416 272 390 248 Q369 228 383 212',
     image: 'village-circle', alt: 'An outdoor workshop with women seated in a circle in the shade',
   },
   {
@@ -50,14 +50,14 @@ const stages = [
     id: 'jaffna', date: '16–18 July', pin: [222, 67], label: [10, 65], name: 'Jaffna',
     title: 'Our last few days in Jaffna',
     story: 'With Jaffna as our base, we joined students in Chavakachcheri and Kilinochchi as they turned their ideas into working demos at two hackathons. At the University of Jaffna, we got talking about a question that had brought many of us here. What does being Tamil mean where you grew up?',
-    line: 'M287 189 Q273 140 274 103 Q273 65 222 67',
+    line: 'M287 189 Q275 140 281 102 Q287 61 222 67',
     image: 'hackathon', alt: 'Students and an Aram volunteer working together around a laptop',
   },
   {
-    id: 'return', date: '18–19 July', pin: [188, 431], label: [10, 573], name: 'Home',
+    id: 'return', date: '18–19 July', pin: [203, 431], label: [10, 573], name: 'Home',
     title: 'The overnight coach back',
     story: 'On the last night, we sat in a circle and told each other what we’d appreciated about our time together. Then it was back to Colombo. Two weeks had given us people to call and questions to pick up again once we got home.',
-    line: 'M222 67 C133 118 165 191 192 235 S212 343 188 431',
+    line: 'M222 67 Q274 65 269 102 C240 174 316 254 261 315 S227 391 203 431',
     image: 'travel', alt: 'The sun setting behind the palm trees along the road',
   },
 ];
@@ -68,13 +68,13 @@ function RouteMap({ active }) {
       <svg aria-hidden="true" viewBox="0 0 640 620" fill="none">
         <image href="/field/coast.svg" x="130" y="10" width="380" height="590"/>
         {stages.slice(1).map(({ id, line }) =>
-          <path key={id} d={line} stroke="white" strokeWidth="4.5" strokeDasharray="4 10" strokeLinecap="round"/>)}
+          <path key={id} d={line} stroke="#eadcff" strokeWidth="4.5" strokeDasharray="4 10" strokeLinecap="round"/>)}
         {stages.slice(1).map(({ id, line }, i) =>
           <path key={id} d={line} pathLength={1} className={styles.motion} data-drawn={active > i}/>)}
         {stages.slice(0, -1).map(({ id, pin: [x, y] }, i) =>
           <circle key={id} cx={x} cy={y} r="9.5" fill={i <= active ? '#ffc34d' : 'white'} stroke="#32164f" strokeWidth="4"/>)}
         <circle r="17" cx={stages[active].pin[0]} cy={stages[active].pin[1]} fill="none" stroke="#ffb839" strokeWidth="4"/>
-        <path d="M185 450 Q189 490 109 517 m10 -21 -10 21 22 4" stroke="#653e9e" strokeWidth="3" strokeLinecap="round"/>
+        <path d="M200 450 Q189 490 109 517 m10 -21 -10 21 22 4" stroke="#653e9e" strokeWidth="3" strokeLinecap="round"/>
       </svg>
       {stages.map(({ id, name, label: [x, y] }, i) => (
         <a key={id} href={'#' + id} aria-current={active === i ? 'step' : undefined}

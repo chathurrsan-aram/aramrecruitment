@@ -135,8 +135,8 @@ export const insights = [
   {
     id: "i-012",
     title: "After a donation",
-    summary: "Being there changed the questions we asked about equipment. Who can set it up? Who knows how to use it? Who can help when something stops working? Those questions also informed the way we planned regular mentoring calls.",
-    sectors: ["economic-dev"],
+    summary: "A student told us that a tablet she’d been given stopped working after two months. There was nobody nearby to fix it. Before setting up a room for video mentoring, we needed to know who could help students get online each week and what they could do if the equipment failed.",
+    sectors: ["technology", "education", "economic-dev"],
     region: "hill-country",
     subRegion: null,
     partners: [],
