@@ -1,0 +1,34 @@
+.album { min-width: 0; position: relative; }
+.print {
+  position: relative;
+  aspect-ratio: 1.34;
+  overflow: hidden;
+  background: #d3c0e7;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.layer { position: absolute; inset: -4% 0; }
+@media (prefers-reduced-motion:no-preference) {
+  .layer { transform: translateY(var(--album-offset, 0%)); }
+}
+.print img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.controls, .controls p { display: flex; align-items: center; }
+.controls { padding-top: 10px; color: var(--aubergine); }
+.controls p { gap: 1.3em; font-size: clamp(.93rem,1.09vw,1.16rem); flex: 1; line-height: 1.35; }
+.controls p > span { font-variant-numeric: tabular-nums; font-weight: 650; flex: none; }
+.controls button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; transition: background-color .3s; }
+.controls button:last-child { margin-right: -8px; }
+.controls button:hover { background: #dac6f1; }
+@media (min-width:741px) and (max-width:1000px) {
+  .print { aspect-ratio: 1.08; }
+}
+@media (max-width:740px) {
+  .print { aspect-ratio: 1.42; }
+  .controls { padding-top: 6px; }
+  .controls p { font-size: .875rem; gap: .75em; }
+  .controls button { width: 44px; height: 44px; }
+}
+@media (max-width:400px) {
+  .controls p { font-size: .82rem; }
+}
+@media (scripting:none) { .controls button, .controls p > span { display: none; } }

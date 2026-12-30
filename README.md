@@ -1,36 +1,70 @@
-# Aram website
+# The Aram Initiative
 
-Next.js (App Router) static-export site for The Aram Initiative, styled with Tailwind CSS and deployed on Vercel from the default branch.
+[aram.org.uk](https://www.aram.org.uk) runs on Next.js with the App Router, React, Motion and CSS modules. Vercel builds the default branch for production and creates a preview for each pull request.
 
-## Develop
+## Develop and verify
 
-```bash
-npm install
-npm run dev      # local dev server
-npm run build    # static export to ./out
-npm run lint
+Use Node.js 22 or later and npm. Install the locked dependencies and start the site locally.
+
+```sh
+npm ci
+npm run dev
 ```
 
-Copy `.env.example` to `.env.local` for local development. In Vercel the same variables must be set in the project's environment settings:
+Check the production build before opening a pull request.
 
-- `NEXT_PUBLIC_GOOGLE_SCRIPT_URL`: the Apps Script web app URL that receives Join Us applications. Without it the form tells applicants to email instead.
-- `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`: Cloudinary cloud name for the logo images and the research hero clip.
+```sh
+npm run lint
+node --test tests/*.test.mjs
+npm run build
+npm start
+```
 
-## Structure
+- Test desktop, tablet, a narrow phone and landscape. Check menus and dialogs with the keyboard, map and partner deep links, filter resets, report downloads and both motion preferences.
+- Check the original home film on a wide screen and the portrait edit on a phone. Play, pause, scroll away and return. A deliberate pause should stick.
+- Use synthetic data and a mocked response to exercise applications. A real submission can replace a volunteer’s previous application.
+- Keep the members area closed. Every path below `/members` shows Coming Soon, old `/p1` URLs redirect there, and `/api/members/*` returns 404. Next excludes the underscored folders that hold the former implementation. Keep those folders private. No database configuration is needed for the public site.
+- The Ideas Hub has a browser-side gate. It is unsuitable for private information.
 
-- `src/app/` pages: home, about, initiatives (with per-initiative detail pages), research, trip, reports, partners, join, ideas (password-gated Ideas Hub), plus a branded 404
-- `src/components/` UI components, initiatives components, the Sri Lanka district map
-- `src/data/` site content: initiatives, trip activities, ideas, partners, regions, research markdown
-- `src/lib/cloudinary.js` image URL helper and the hero video sources
-- `public/images/` self-hosted assets, including the hero clips `hero-home.mp4` and `Git_hero.mp4`
-- `public/geo/` district GeoJSON for the map
-- `google-apps-script.js` the Apps Script that writes Join Us applications to the recruitment sheet
-- `generate-roles-pdf.js` regenerates `public/aram-roles-2026-2027.pdf`, the role descriptions PDF linked from the Join page
+## Comparing designs
 
-## Native members dashboard
+The standard public view opens on full-width films and photographs. Add `?design=v1` or `?design=v2` to a public page to compare the two layouts. V2 has shorter openings, a split view and tighter spacing. The buttons in the header remember the choice in the current tab. Close the comparison to return to the standard view. Vercel previews show these buttons by default.
 
-`/members` now runs in this Next.js application. It does not redirect to the previous prototype. Anonymous visitors see a fictional read-only fixture, never the private owner's workspace. Login at `/members/login` uses Supabase email links with PKCE; only configured, confirmed owner emails may load or change a saved workspace. Public visitors cannot submit changes.
+## Editing the site
 
-Apply `docs/members-schema.sql` through Supabase migrations, populate `members_allowed_emails` administratively, and configure the server-only variables listed in `.env.example` in Vercel. Set Supabase Site URL to the canonical `/members` page and allow only canonical `/members/auth/callback` URLs. Do not expose service-role keys or use user metadata for authorization. Optional `members_workspace_imports` seeds an owner's first workspace; it never overwrites subsequent saved edits.
+The route files and page-specific styles are in `src/app`. Use the shared layout widths, spacing, type scale and colours in `src/app/globals.css`. The local DM Sans and Noto Sans Tamil font files and licences are in `public/fonts`. Keep Tamil passages marked with `lang="ta"`.
 
-The API checks verified Supabase identity, database RLS, same-origin writes, bounded validated payloads and atomic version comparison. All private data/auth responses bypass shared caches. Deployment uses Next.js server routes, not static export. Run `node --test tests/*.test.mjs`, focused ESLint and `npm run build` before deploying. The old hosted prototype remains a separate private historical version.
+| Change | Files |
+| --- | --- |
+| Navigation, social links and page metadata | `src/lib/site.js`, `src/app/sitemap.js` |
+| Trip route and archive | `src/app/trip/Journey.jsx`, `src/app/trip/TripHistory.jsx` |
+| Opening film, field album and transitions | `src/components/site`, `public/field` |
+| Project pages and trip activities | `src/data/initiatives.js`, `src/data/tripActivities.js` |
+| Homepage locations and field notes | `src/data/places.js`, `src/data/insights.js`, `src/components/site/Places.jsx` |
+| Films, lessons and reading | `src/app/learn/page.jsx` |
+| District map and research | `src/components/atlas`, `src/data/districtProjects.js`, `public/geo` |
+| Partners and community events | `src/data/partners.js`, `src/data/community.js` |
+| Publications and original download paths | `src/data/publications.js`, `src/app/reports/Archive.jsx` |
+| Volunteer roles, questions and forms | `src/data/roles.js`, `src/components/join` |
+
+Keep published IDs stable so saved links and application field names continue to work. Provide a poster, a description and a pause control with looping footage. Check the crop at both orientations. Only publish media cleared for the public website. The archive uses public editions of older reports. Check replacement files page by page for personal information, including images and embedded attachments.
+
+Place names on the homepage refer to towns in the trip reports and field notes. They are distinct from the 25 administrative districts in Research. Town coordinates are rounded from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The trip diagram traces the main stops. Some groups travelled separately. The existing [GADM](https://gadm.org/) district geometry supplies the map outlines.
+
+## Volunteer applications
+
+The server uses `ARAM_RECRUITMENT_WEB_APP` for the website’s private recruitment spreadsheet. The original Vite web app stopped responding. No data is sent to that deployment. The destination tab is `26-27 Recruitment`. Supply it when building and serving the deployment. Without a valid endpoint, the page prepares an application for email. Keep local values in `.env.local` and never put secrets in public variables.
+
+The form posts to `/join/apply`. The route checks the selected roles and answers against the catalogue and sends the existing JSON fields to Apps Script. It confirms a save only when the script returns `success: true`. A timeout may occur after a save, so there is no automatic retry. The spreadsheet integration is in `google-apps-script.js`.
+
+## Regenerating the volunteer guide
+
+The PDF and its cover are committed public assets. Their generator is a separate editorial tool and is not part of the Next.js build. After editing roles or questions, use Python 3.11 or later in a virtual environment outside the repository.
+
+```sh
+python3 -m venv ../aram-guide
+../aram-guide/bin/python -m pip install -r scripts/guide-requirements.txt
+PYTHON=../aram-guide/bin/python node generate-roles-pdf.js
+```
+
+The generator reads the website’s catalogue and local fonts. It checks internal links, bookmarks and page count. If the number of roles changes, update the page-count checks and archive details. Review `public/aram-roles-2026-2027.pdf` and `public/field/roles.webp` together before committing them.

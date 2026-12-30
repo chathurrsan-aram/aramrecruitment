@@ -1,0 +1,22 @@
+.switch {
+  display: flex;
+  color: white;
+  background: #241332e6;
+  border: 1px solid #ffffff70;
+  border-radius: 7px;
+  padding: 3px;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.switch button { min-width: 44px; min-height: 37px; display: grid; place-items: center; border-radius: 4px; }
+.switch button:last-child { min-width: 36px; }
+.switch button:hover { background: #ffffff26; }
+.switch button[aria-pressed=true] { color: var(--aubergine); background: var(--paper); }
+@media (pointer:coarse) { .switch button { min-height: 42px; } .switch button:last-child { min-width: 42px; } }
+@media (max-width:449px) {
+  .switch button { min-width: 38px; min-height: 38px; }
+  .switch button:last-child { min-width: 34px; }
+}
+@media print { .switch { display: none; } }

@@ -1,0 +1,78 @@
+.back { display: inline-flex; align-items: center; gap: 10px; font-size: 1rem; font-weight: 580; min-height: 44px; margin-top: clamp(22px, 2.7vw, 52px); color: var(--muted); }
+.back:hover { color: var(--purple); }
+.intro { display: grid; grid-template-columns: 1fr 1.08fr; align-items: center; gap: 5vw; padding: clamp(32px,3.6vw,68px) 0 clamp(70px,7vw,128px); }
+.intro h1 { font-size: clamp(3.4rem, 6.03vw, 6.7rem); letter-spacing: -.059em; line-height: 1.03; margin: .27em 0 .38em; }
+.intro > div > p:first-child { color: var(--purple); }
+.region { color: var(--muted); margin-top: 1.35em; font-size: 1.05rem; }
+.media { aspect-ratio: 1.23; background: var(--lilac); }
+.intro figcaption { margin-top: 12px; color: var(--muted); font-size: .925rem; }
+.origin, .steps, .more { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(54px, 8vw, 145px); padding-block: var(--space); }
+.origin { border-top: 1px solid var(--rule); }
+.origin > div { grid-column: 2; grid-row: 1; }
+.origin h2, .more h2 { margin-bottom: .65em; font-size: clamp(2rem,3.55vw,4rem); font-weight: 630; line-height: 1.1; letter-spacing: -.048em; }
+.origin p, .more p, .process p { font-size: clamp(1.09rem,1.42vw,1.45rem); letter-spacing: -.021em; line-height: 1.57; max-width: 54ch; }
+.origin p + p { margin-top: 1.2em; }
+.origin dl { font-size: clamp(1.05rem,1.2vw,1.38rem); max-width: 23em; }
+.origin dl div { border-bottom: 1px solid var(--rule); padding: 1.15em 0; }
+.origin dl div:first-child { padding-top: 0; }
+.origin dt { color: var(--muted); font-size: .9em; }
+.origin dd { font-weight: 600; margin-top: .2em; }
+.process { background: var(--aubergine); color: var(--paper); }
+.key { position: sticky; top: calc(var(--nav-h) + 46px); }
+.steps ol { position: relative; }
+.process h2 { font-size: clamp(2.45rem,4.7vw,5.4rem); }
+.process li { display: grid; grid-template-columns: 12% 1fr; }
+.process li + li { border-top: 1px solid #ffffff47; margin-top: 2.5rem; padding-top: 2.5rem; }
+.process li > span { color: var(--orchid); font-size: 1.15rem; font-weight: 600; }
+.process h3 { font-size: clamp(1.5rem,2.22vw,2.48rem); letter-spacing: -.035em; line-height: 1.14; font-weight: 610; margin-bottom: .48em; }
+.process p { color: #eee9f5; }
+.more > div { display: flex; align-items: center; flex-wrap: wrap; gap: 26px; }
+.more p { flex-basis: 100%; }
+@media (max-width: 980px) {
+  .intro { grid-template-columns: 1.05fr 1fr; gap: 3vw; }
+  .intro h1 { font-size: 6.4vw; }
+  .media { aspect-ratio: .96; }
+  .origin, .steps, .more { grid-template-columns: 1fr 1.55fr; gap: 5vw; }
+}
+@media (max-width: 740px) {
+  .back { margin-top: 14px; }
+  .intro, .origin, .steps, .more { grid-template-columns: 100%; gap: 34px; }
+  .intro { padding-block: 34px 46px; }
+  .intro h1 { font-size: clamp(2.65rem,11.75vw,4.9rem); }
+  .region { margin-top: 1rem; }
+  .media { aspect-ratio: 1.4; }
+  .intro figcaption { font-size: .87rem; }
+  .origin > div { grid-column: 1; grid-row: 1; }
+  .origin dl { max-width: none; }
+  .origin dl div { padding-block: 1em; }
+  .steps { gap: 42px; }
+  .key { position: static; }
+  .process li { gap: 14px; grid-template-columns: auto 1fr; }
+  .process li + li { margin-top: 24px; padding-top: 24px; }
+  .process li > span { font-size: 1rem; line-height: 1.7; }
+  .more { gap: 22px; }
+  .more h2 { margin-bottom: 0; }
+}
+
+.process[data-kind="pen-pal"] { background: #f4eff9; color: var(--aubergine); }
+.process[data-kind="microcredit"] { background: var(--lilac); color: var(--aubergine); }
+.process:is([data-kind="pen-pal"],[data-kind="microcredit"]) li + li { border-color: #32164f45; }
+.process:is([data-kind="pen-pal"],[data-kind="microcredit"]) li > span { color: var(--purple); }
+.process:is([data-kind="pen-pal"],[data-kind="microcredit"]) p { color: var(--ink); }
+.letter { width: 100%; display: block; margin-top: clamp(36px,4vw,78px); }
+.progress { margin-top: 2.4rem; aspect-ratio: 600 / 420; }
+.progress svg > g { transition: opacity .35s var(--ease); }
+.process[data-kind="microcredit"] .steps { grid-template-columns: 1fr 1.08fr; }
+@media (max-height:740px) and (min-width:741px) {
+  .key { top: calc(var(--nav-h) + 24px); }
+  .letter, .progress { max-width: 55vh; margin: 26px auto 0; }
+}
+@media (max-width:740px) {
+  .letter, .progress { max-width: 435px; margin: 24px auto 0; }
+  .process[data-kind="microcredit"] .steps { grid-template-columns: 100%; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .progress svg > g { opacity: 1; stroke-width: 3.5; }
+  .progress svg > circle[r="8"] { display: none; }
+}

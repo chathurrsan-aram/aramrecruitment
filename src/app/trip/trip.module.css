@@ -1,0 +1,42 @@
+.beyond { display: grid; grid-template-columns: 1fr 1.46fr; gap: 6vw; align-items: center; }
+.beyond, .archive { padding-block: var(--space); }
+.beyond p { max-width: 40ch; margin: 1.3rem 0 .85rem; }
+.beyond figure { padding-top: 32px; }
+.closure { background: var(--lilac); }
+.closure div, .archiveHead { display: flex; justify-content: space-between; gap: 1rem 2rem; align-items: center; }
+.closure div { padding-block: 25px; font-size: clamp(1.015rem,1.3vw,1.4rem); }
+.closure a { flex-shrink: 0; }
+.archiveHead { margin-bottom: clamp(36px,4vw,84px); }
+.year { border-top: 1px solid var(--rule); }
+.year:last-child { border-bottom: 1px solid var(--rule); }
+.year summary { display: grid; grid-template-columns: 25% 1fr auto; gap: 24px; align-items: center; padding: clamp(23px,3vw,54px) 0; line-height: 1.12; list-style: none; }
+.year summary::-webkit-details-marker { display: none; }
+.year summary:hover, .year[open] time { color: var(--purple); }
+.year summary svg { width: clamp(24px,2.4vw,40px); height: auto; transition: transform .35s var(--ease); }
+.year[open] summary svg { transform: rotate(45deg); }
+.year time { font-size: clamp(2.15rem,4.7vw,5.35rem); font-weight: 560; letter-spacing: -.065em; }
+.year h3 { font-size: clamp(1.45rem,2.3vw,2.5rem); font-weight: 590; letter-spacing: -.044em; }
+.yearContent { display: grid; grid-template-columns: 25% 1fr 25%; gap: 24px; padding: 0 0 clamp(48px,5vw,96px); }
+.yearContent div { grid-column: 2; max-width: 48ch; }
+.yearContent img { width: 100%; }
+.yearContent p + p { margin-top: 1.1em; color: var(--muted); }
+.yearContent a { margin-top: 1em; }
+.year[open] .yearContent { animation: reveal .5s var(--ease); }
+@keyframes reveal { from { transform: translateY(8px); opacity: .45; } }
+@media (max-width: 1050px) {
+  .closure p strong { display: block; }
+  .yearContent { grid-template-columns: 20% 1fr 24%; }
+  .year summary { grid-template-columns: 20% 1fr auto; }
+}
+@media (max-width:740px) {
+  .beyond, .yearContent { grid-template-columns: 1fr; }
+  .beyond { gap: 24px; }
+  .beyond figure { padding-top: 0; }
+  .closure div, .archiveHead { flex-direction: column; align-items: start; gap: 10px; }
+  .closure div { padding-block: 28px 24px; }
+  .year summary { grid-template-columns: 1fr auto; gap: 9px 16px; }
+  .year time { font-size: 1.3rem; color: var(--purple); letter-spacing: -.03em; }
+  .year summary svg { grid-column: 2; grid-row: 1/3; }
+  .yearContent { gap: 24px; padding-bottom: 30px; }
+  .yearContent div { grid-column: auto; }
+}

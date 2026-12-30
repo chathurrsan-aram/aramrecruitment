@@ -1,0 +1,105 @@
+.journey { background: #f3eefa; padding-block: var(--space); }
+.intro, .grid { display: grid; grid-template-columns: .92fr 1.08fr; column-gap: 6vw; }
+.intro { align-items: end; margin-bottom: clamp(38px,4vw,72px); }
+.intro > div p { color: var(--purple); margin-bottom: 1.16em; }
+.intro h2 { max-width: 10ch; }
+.intro > p { max-width: 48ch; padding-bottom: .2em; }
+.grid { align-items: start; }
+.map {
+  --scale: 1;
+  container-type: inline-size;
+  position: sticky;
+  top: calc(var(--nav-h) + 4svh);
+  width: min(100%, 77svh);
+  justify-self: center;
+  aspect-ratio: 64 / 62;
+  font-size: clamp(.87rem,min(1.31vw,2.35svh),1.45rem);
+}
+.map svg { width: 100%; height: 100%; transform: scale(var(--scale)); }
+.motion {
+  stroke: var(--sun);
+  stroke-width: 5px;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset .8s var(--ease);
+}
+.motion[data-drawn="true"] { stroke-dashoffset: 0; }
+.map a, .meta p, .meta a { display: flex; align-items: center; gap: .5em; font-weight: 650; }
+.map a {
+  position: absolute;
+  min-height: 44px;
+  top: calc(50% + var(--scale) * var(--offset));
+  transform: translateY(-50%);
+  padding: 1px .26em;
+  background: transparent;
+  white-space: nowrap;
+  letter-spacing: -.03em;
+  transition: color .25s;
+}
+.map a span, .meta p span {
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e1d4f4;
+  color: var(--aubergine);
+  font-size: .8em;
+  transition: transform .33s var(--swift), background-color .33s;
+}
+.map a:hover, .map a[aria-current] { color: var(--purple); }
+.map a:hover span, .map a[aria-current] span { background: var(--sun); transform: scale(1.12); }
+.chapters article + article { margin-top: clamp(43px,6vw,110px); }
+.photo { overflow: hidden; }
+.photo img { object-fit: cover; width: 100%; aspect-ratio: 1.9; }
+.photo:has(img + img) { display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(6px,1vw,14px); aspect-ratio: 1.69; }
+.photo:has(img + img) img { height: 100%; aspect-ratio: auto; min-height: 0; }
+.photo:has(img + img) img + img { object-position: 65% 46%; }
+.meta, .meta a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.meta { gap: .6em; color: var(--purple); margin: clamp(12px,1.3vw,24px) 0 .56em; }
+.meta p { font-size: clamp(.99rem,1.19vw,1.24rem); letter-spacing: -.015em; }
+.meta p span { background: var(--sun); }
+.meta a { display: none; }
+.chapters h3 {
+  font-size: clamp(2rem,3.2vw,3.9rem);
+  font-weight: 650;
+  letter-spacing: -.05em;
+  line-height: 1.09;
+  margin: 0 0 .4em;
+}
+.chapters article > p { max-width: 56ch; color: #453756; font-size: clamp(1.06rem,1.32vw,1.45rem); line-height: 1.55; text-wrap: pretty; }
+.chapters article > a { margin-top: .75em; }
+@media (min-width:761px) and (max-width:1050px) {
+  .intro, .grid { column-gap: 4vw; grid-template-columns: 1fr 1.2fr; }
+  .map { top: 22svh; font-size: clamp(.8rem,1.62vw,.95rem); }
+  .photo img { aspect-ratio: 1.5; }
+}
+@media (max-width:760px), (max-height:490px) {
+  .intro, .grid { grid-template-columns: 1fr; }
+  .intro h2 { max-width: none; }
+  .intro > p { margin-top: 1.05rem; }
+  .intro { margin-bottom: 1.25rem; }
+  .map { position: relative; width: min(100%,440px); top: auto; margin-bottom: 1.75rem; font-size: clamp(.8rem,3.54vw,1rem); }
+  .map a { gap: .34em; }
+  .meta { margin: 9px 0 5px; }
+  .meta a { display: flex; font-size: .92rem; gap: .25em; }
+  .meta p { font-size: clamp(.86rem,3.75vw,1rem); }
+  .chapters h3 { font-size: clamp(1.87rem,7.8vw,2.7rem); }
+  .photo img { aspect-ratio: 1.63; }
+}
+@container (max-width: 520px) {
+  .map svg, .map a { --scale: .84; }
+  .map a { font-size: clamp(.8rem,3.9cqw,1.01rem); gap: .32em; }
+}
+@container (max-width: 355px) {
+  .map svg, .map a { --scale: .73; }
+  .map a { font-size: clamp(.78rem,3.88cqw,.8625rem); padding-inline: 0; }
+}
+@container (max-width: 300px) {
+  .map a span { display: none; }
+}
+@media print {
+  .map { position: relative; }
+  .chapters article { break-inside: avoid; }
+}
