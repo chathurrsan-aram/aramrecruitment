@@ -44,7 +44,7 @@ Keep published IDs stable so saved links and application field names continue to
 
 ## Volunteer applications
 
-Vercel already supplies `VITE_GOOGLE_SCRIPT_URL` for the Apps Script web app ending in `/exec`. This key takes precedence and is read only by the server. `NEXT_PUBLIC_GOOGLE_SCRIPT_URL` remains available for compatibility with earlier Next.js setups. The destination tab is `26-27 Recruitment`. Supply it when building and serving the deployment. Without a valid endpoint, the page prepares an application for email. Keep local values in `.env.local` and never put secrets in public variables.
+The server uses `ARAM_RECRUITMENT_WEB_APP` for the website’s private recruitment spreadsheet. The original Vite web app stopped responding. No data is sent to that deployment. The destination tab is `26-27 Recruitment`. Supply it when building and serving the deployment. Without a valid endpoint, the page prepares an application for email. Keep local values in `.env.local` and never put secrets in public variables.
 
 The form posts to `/join/apply`. The route checks the selected roles and answers against the catalogue and sends the existing JSON fields to Apps Script. It confirms a save only when the script returns `success: true`. A timeout may occur after a save, so there is no automatic retry. The spreadsheet integration is in `google-apps-script.js`.
 

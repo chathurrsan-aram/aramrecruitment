@@ -6,15 +6,14 @@ const isText = (s, max) => typeof s === 'string' && !!s.trim() && s.length <= ma
 const sheetText = s => s.trim().startsWith('=') ? "'" + s.trim() : s.trim();
 
 export function applicationEndpoint() {
-  // The original Vite project and Vercel still use the first key. Resolve
-  // both only in server code. The client receives a boolean, never the URL.
-  const url = process.env.VITE_GOOGLE_SCRIPT_URL?.trim() ||
-    process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL?.trim();
+  // The Vite deployment was retired. Never fall back to it after a failed write.
+  const url = process.env.ARAM_RECRUITMENT_WEB_APP?.trim();
   if (!url) return null;
   try {
     const target = new URL(url);
     return target.origin === 'https://script.google.com' &&
-      !target.username && !target.password && target.pathname.endsWith('/exec') ? target.href : null;
+      !target.username && !target.password && !target.search && !target.hash &&
+      /^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(target.pathname) ? target.href : null;
   } catch {
     return null;
   }

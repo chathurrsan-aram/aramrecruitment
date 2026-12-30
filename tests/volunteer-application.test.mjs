@@ -22,26 +22,25 @@ function submit(body = data, headers = {}) {
 }
 
 function configure(t, target = endpoint) {
-  const original = process.env.VITE_GOOGLE_SCRIPT_URL;
-  delete process.env.VITE_GOOGLE_SCRIPT_URL;
-  const previous = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL;
-  process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL = target;
+  const previous = process.env.ARAM_RECRUITMENT_WEB_APP;
+  process.env.ARAM_RECRUITMENT_WEB_APP = target;
   t.after(() => {
-    if (original === undefined) delete process.env.VITE_GOOGLE_SCRIPT_URL;
-    else process.env.VITE_GOOGLE_SCRIPT_URL = original;
-    if (previous === undefined) delete process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL;
-    else process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL = previous;
+    if (previous === undefined) delete process.env.ARAM_RECRUITMENT_WEB_APP;
+    else process.env.ARAM_RECRUITMENT_WEB_APP = previous;
   });
 }
 
-test('Vercel can use the existing recruitment deployment without exposing a public key', t => {
+test('the retired Vite deployment never receives applications', t => {
   configure(t, '');
-  process.env.VITE_GOOGLE_SCRIPT_URL = ' ' + endpoint + ' ';
-  assert.equal(applicationEndpoint(), endpoint);
-  process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/other/exec';
-  assert.equal(applicationEndpoint(), endpoint);
-  process.env.VITE_GOOGLE_SCRIPT_URL = 'https://example.invalid/exec';
+  const old = process.env.VITE_GOOGLE_SCRIPT_URL;
+  process.env.VITE_GOOGLE_SCRIPT_URL = endpoint;
+  t.after(() => {
+    if (old === undefined) delete process.env.VITE_GOOGLE_SCRIPT_URL;
+    else process.env.VITE_GOOGLE_SCRIPT_URL = old;
+  });
   assert.equal(applicationEndpoint(), null);
+  process.env.ARAM_RECRUITMENT_WEB_APP = ' ' + endpoint + ' ';
+  assert.equal(applicationEndpoint(), endpoint);
 });
 
 test('all role-specific prompts still map to Apps Script columns', () => {
@@ -58,7 +57,7 @@ test('configuration only accepts an Apps Script deployment and fails closed when
   configure(t, '');
   const call = t.mock.method(globalThis, 'fetch', () => { throw new Error('Unexpected outbound call'); });
   for (const target of ['', 'bad URL', 'https://example.invalid/exec', 'http://script.google.com/macros/s/test/exec']) {
-    process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL = target;
+    process.env.ARAM_RECRUITMENT_WEB_APP = target;
     assert.equal(applicationEndpoint(), null);
     assert.equal((await submit()).status, 503);
   }
