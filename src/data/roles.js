@@ -34,8 +34,8 @@ export const roles = [
       ...sharedBenefits,
     ],
     questions: [
-      { id: 'portfolio', label: "Share a link to content you've created (reel, post, video, or portfolio)" },
-      { id: 'team-experience', label: 'Describe your experience leading a team or creative project' },
+      { id: 'portfolio', label: 'Share a link to a reel, post, video or portfolio you’ve created.' },
+      { id: 'team-experience', label: 'Describe your experience leading a team or creative project.' },
     ],
   },
   {
@@ -68,7 +68,7 @@ export const roles = [
       ...sharedBenefits,
     ],
     questions: [
-      { id: 'finance-exp', label: 'Describe your experience with budgeting, accounting, or financial reporting' },
+      { id: 'finance-exp', label: 'Describe your experience with budgeting, accounting or financial reporting.' },
       { id: 'tools', label: 'What financial tools or software are you comfortable with?' },
     ],
   },
@@ -102,7 +102,7 @@ export const roles = [
       ...sharedBenefits,
     ],
     questions: [
-      { id: 'event-exp', label: 'Have you organised events or trips before? Describe briefly.' },
+      { id: 'event-exp', label: 'Tell us about an event or trip you’ve organised.' },
       { id: 'improvement', label: 'What would make the 2027 trip better than previous years?' },
     ],
   },
@@ -136,8 +136,8 @@ export const roles = [
       ...sharedBenefits,
     ],
     questions: [
-      { id: 'why-sector', label: 'Why healthcare specifically? What draws you to this sector?' },
-      { id: 'initiative-idea', label: "What's one initiative you'd want to drive in healthcare?" },
+      { id: 'why-sector', label: 'What interests you about healthcare?' },
+      { id: 'initiative-idea', label: 'What project would you like to try with a local partner?' },
     ],
   },
   {
@@ -170,8 +170,8 @@ export const roles = [
       ...sharedBenefits,
     ],
     questions: [
-      { id: 'why-sector', label: 'Why SEN specifically? What draws you to this sector?' },
-      { id: 'initiative-idea', label: "What's one initiative you'd want to drive in SEN?" },
+      { id: 'why-sector', label: 'What interests you about special educational needs?' },
+      { id: 'initiative-idea', label: 'What project would you like to try with a local partner?' },
     ],
   },
   {
@@ -204,8 +204,8 @@ export const roles = [
       ...sharedBenefits,
     ],
     questions: [
-      { id: 'why-sector', label: 'Why education specifically? What draws you to this sector?' },
-      { id: 'initiative-idea', label: "What's one initiative you'd want to drive in education?" },
+      { id: 'why-sector', label: 'What interests you about education?' },
+      { id: 'initiative-idea', label: 'What project would you like to try with a local partner?' },
     ],
   },
   {
@@ -238,8 +238,8 @@ export const roles = [
       ...sharedBenefits,
     ],
     questions: [
-      { id: 'why-sector', label: 'Why technology specifically? What draws you to this sector?' },
-      { id: 'initiative-idea', label: "What's one initiative you'd want to drive in technology?" },
+      { id: 'why-sector', label: 'What interests you about technology?' },
+      { id: 'initiative-idea', label: 'What project would you like to try with a local partner?' },
     ],
   },
   {
@@ -272,8 +272,8 @@ export const roles = [
       ...sharedBenefits,
     ],
     questions: [
-      { id: 'why-sector', label: 'Why wellbeing specifically? What draws you to this sector?' },
-      { id: 'initiative-idea', label: "What's one initiative you'd want to drive in wellbeing?" },
+      { id: 'why-sector', label: 'What interests you about wellbeing?' },
+      { id: 'initiative-idea', label: 'What project would you like to try with a local partner?' },
     ],
   },
   {
@@ -306,8 +306,8 @@ export const roles = [
       ...sharedBenefits,
     ],
     questions: [
-      { id: 'why-sector', label: 'Why economic development specifically? What draws you to this sector?' },
-      { id: 'initiative-idea', label: "What's one initiative you'd want to drive in economic development?" },
+      { id: 'why-sector', label: 'What interests you about economic development?' },
+      { id: 'initiative-idea', label: 'What project would you like to try with a local partner?' },
     ],
   },
   {
@@ -340,7 +340,7 @@ export const roles = [
       ...sharedBenefits,
     ],
     questions: [
-      { id: 'research-exp', label: "Share an example of research or analysis you've done" },
+      { id: 'research-exp', label: "Share an example of research or analysis you’ve done." },
     ],
   },
   {
@@ -373,7 +373,7 @@ export const roles = [
       ...sharedBenefits,
     ],
     questions: [
-      { id: 'social-exp', label: "Link to a social account you manage or content you've created" },
+      { id: 'social-exp', label: "Link to a social account you manage or content you’ve created." },
     ],
   },
   {
@@ -406,7 +406,7 @@ export const roles = [
       ...sharedBenefits,
     ],
     questions: [
-      { id: 'event-exp', label: "Describe an event you've planned or helped organise" },
+      { id: 'event-exp', label: "Describe an event you’ve planned or helped organise." },
     ],
   },
 ];

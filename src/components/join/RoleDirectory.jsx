@@ -40,7 +40,7 @@ function RoleProfile({ role }) {
   );
 }
 
-export default function RoleDirectory() {
+export default function RoleDirectory({ online }) {
   const [open, setOpen] = useState(false);
   const [role, setRole] = useState(null);
   const [view, setView] = useState('profile');
@@ -52,13 +52,18 @@ export default function RoleDirectory() {
     if (status !== 'sending') {
       setRole(choice);
       setView(choice ? 'profile' : 'apply');
-      if (status === 'sent') setStatus('idle');
+      setStatus('idle');
+      // Opening a different profile shouldn't add a role someone only previewed.
+      if (draft.roles.length === 1 && !Object.keys(draft).some(key => key !== 'roles' && draft[key])) {
+        setDraft({ roles: [] });
+      }
     }
     setOpen(true);
   }
 
   function start() {
     if (!draft.roles.includes(role.id)) setDraft({ ...draft, roles: [...draft.roles, role.id] });
+    setStatus('idle');
     setView('apply');
   }
 
@@ -130,7 +135,7 @@ export default function RoleDirectory() {
           <p role="status" className={styles.notice}>
             {pending ? 'Sending your application…' : status === 'sent'
               ? 'Application sent. Thank you for your time.'
-              : 'We couldn’t send your application. You can reopen the form or email hello@aram.org.uk.'}
+              : 'We couldn’t confirm receipt. Your answers are still here. Reopen the form or email hello@aram.org.uk.'}
           </p>
         )}
       </div>
@@ -139,14 +144,14 @@ export default function RoleDirectory() {
         onDismiss={() => setOpen(false)}
         title={title}
         label={view === 'profile' ? role?.tier : 'Volunteer with Aram'}
-        onBack={applying && role && !pending ? () => setView('profile') : null}
+        onBack={applying && role && !pending ? () => { setStatus('idle'); setView('profile'); } : null}
         action={view === 'profile' && role && (
           <button type="button" className="button" onClick={start}>Apply for this role <ArrowRight size={19} aria-hidden /></button>
         )}
       >
         {view === 'profile' && role && <RoleProfile role={role} />}
         {applying && (
-          <ApplicationForm fromProfile={!!role} draft={draft} setDraft={setDraft} status={status} setStatus={setStatus} onSent={sent} />
+          <ApplicationForm online={online} fromProfile={!!role} draft={draft} setDraft={setDraft} status={status} setStatus={setStatus} onSent={sent} />
         )}
         {view === 'sent' && (
           <div className={styles.confirmation}>

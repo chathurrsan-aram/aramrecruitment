@@ -1,12 +1,13 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import Film from '@/components/site/Film';
 import { NoteButton } from '@/components/join/JoinPanel';
+import { applicationEndpoint } from '@/lib/volunteer-application';
 import RoleDirectory from '@/components/join/RoleDirectory';
 import styles from './join.module.css';
 
 const questions = [
   ['Do I need to have been on an Aram trip to apply?', 'No. We welcome first-time volunteers. Tell us what you’d like to work on and how much time you have.'],
-  ['Can I apply for more than one role?', 'Yes. Select every role you’re interested in on one application. We’ll talk through your skills and interests together.'],
+  ['Can I apply for more than one role?', 'Yes. Select every role you’re interested in on one application. If you apply again with the same email address, the new application replaces your earlier one. Include all your roles and answers.'],
   ['What if my availability changes?', 'Tell your team as early as you can. We’ll work out together what to change or hand over.'],
   ['Are the roles paid?', 'No. These are voluntary roles. You’ll work alongside other volunteers who fit Aram around jobs, studies and family.'],
   ['When would I start?', 'You can start as soon as you’ve joined your team and completed your introduction.'],
@@ -35,11 +36,11 @@ export default function JoinPage() {
       <section className="wrap">
         <div className={styles.invitation}>
           <div>
-            <p className="label">Volunteer with Aram &nbsp; / &nbsp; 2026–27</p>
-            <h1 className="display">Give your <em>time.</em></h1>
+            <p className="label">Open roles &nbsp; / &nbsp; 2026–27</p>
+            <h1 className="display">Volunteer with Aram</h1>
           </div>
           <div className={styles.inviteCopy}>
-            <p className="lead">Plan a workshop, edit a film or manage a budget. Join Tamil diaspora volunteers working with communities in Sri Lanka.</p>
+            <p className="lead">You can join from where you live. You don’t need to have been on a trip. See who you’d work with and how much time each role takes.</p>
             <div className={styles.actions}>
               <a className="button" href="#roles">See open roles <ArrowDown aria-hidden size={18} /></a>
               <NoteButton><TeamNote /></NoteButton>
@@ -50,7 +51,7 @@ export default function JoinPage() {
           <img src="/field/cohort.webp" alt="Aram volunteers gather for a rooftop group photograph in the evening sun" width="1280" height="720" fetchPriority="high" />
         </div>
       </section>
-      <RoleDirectory />
+      <RoleDirectory online={Boolean(applicationEndpoint())} />
       <section className={styles.questions} aria-label="Applying to Aram">
         <div className={`wrap ${styles.columns}`}>
           <div className={styles.aside}>

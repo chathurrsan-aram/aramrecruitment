@@ -318,3 +318,7 @@ details[open] > summary .toggle::after { transform: rotate(0); }
 }
 
 .position:target { background-color: var(--lilac); outline: 1px solid var(--purple); }
+
+.byEmail { padding: 1rem; background: var(--lilac); }
+.byEmail a { color: var(--purple); font-weight: 650; }
+.byEmail textarea { display: block; width: 100%; margin-block: 1rem; padding: 1rem; border: 1px solid var(--purple); border-radius: 3px; background: white; }

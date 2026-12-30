@@ -21,7 +21,7 @@ const publications = [
   {
     id: 'roles', year: '2026', type: 'Volunteering', title: 'Volunteer roles for 2026–27',
     text: 'Compare the responsibilities, skills and weekly commitments for all twelve open roles.',
-    pages: 33, size: '42 KB',
+    pages: 14, size: '347 KB',
   },
   {
     id: 'impact', year: '2026', type: 'Trip archive', title: 'How we organise our impact',

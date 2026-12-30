@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import { roles } from '@/data/roles';
 import styles from '@/app/join/join.module.css';
 
-const scriptUrl = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL;
+const limits = { name: 200, email: 254, about: 6000, experience: 6000 };
 
 function validate(fields, form) {
   const errors = {};
@@ -39,10 +39,28 @@ function payload(draft, selected) {
   };
 }
 
-export default function ApplicationForm({ fromProfile, draft, setDraft, status, setStatus, onSent }) {
+function emailVersion(data, selected) {
+  const lines = [
+    data.name, data.email, data.roles.join(', '),
+    'Why Aram', data.about, 'Relevant experience', data.experience,
+    'Hours per week: ' + data.hours, 'Previous trip: ' + data.previousTrip,
+  ];
+  for (const role of selected) {
+    for (const question of role.questions) {
+      const answer = data.roleSpecific[role.id + '-' + question.id];
+      if (answer) lines.push(role.title + ' · ' + question.label, answer);
+    }
+  }
+  return lines.join('\n\n');
+}
+
+export default function ApplicationForm({ online, fromProfile, draft, setDraft, status, setStatus, onSent }) {
   const [showAll, setShowAll] = useState(!fromProfile);
   const [errors, setErrors] = useState({});
   const failure = useRef(null);
+  const copy = useRef(null);
+  const [emailDraft, setEmailDraft] = useState('');
+  const [copied, setCopied] = useState(false);
   const selected = roles.filter(role => draft.roles.includes(role.id));
   const pending = status === 'sending';
   const choices = showAll || !selected.length ? roles : selected;
@@ -51,12 +69,20 @@ export default function ApplicationForm({ fromProfile, draft, setDraft, status, 
     if (status === 'failed') failure.current?.focus();
   }, [status]);
 
+  useEffect(() => {
+    if (emailDraft) copy.current?.focus();
+  }, [emailDraft]);
+
   function toggleRole(id, checked) {
     if (checked) setShowAll(true);
     change('roles', checked ? draft.roles.filter(value => value !== id) : [...draft.roles, id]);
   }
 
   function change(name, value) {
+    if (emailDraft) {
+      setEmailDraft('');
+      setCopied(false);
+    }
     setDraft(current => ({ ...current, [name]: value }));
     if (errors[name]) setErrors(current => ({ ...current, [name]: undefined }));
     if (status === 'failed') setStatus('idle');
@@ -67,6 +93,7 @@ export default function ApplicationForm({ fromProfile, draft, setDraft, status, 
       id: 'apply-' + name,
       name,
       value: draft[name] || '',
+      maxLength: limits[name] ?? (required ? undefined : 2500),
       onChange: event => change(name, event.target.value),
       required,
       'aria-invalid': errors[name] ? true : undefined,
@@ -90,8 +117,8 @@ export default function ApplicationForm({ fromProfile, draft, setDraft, status, 
       requestAnimationFrame(() => form.querySelector(`[name="${first}"]`)?.focus());
       return;
     }
-    if (!scriptUrl) {
-      setStatus('failed');
+    if (!online) {
+      setEmailDraft(emailVersion(payload(draft, selected), selected));
       return;
     }
 
@@ -99,13 +126,16 @@ export default function ApplicationForm({ fromProfile, draft, setDraft, status, 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 30000);
     try {
-      await fetch(scriptUrl, {
+      const response = await fetch('/join/apply', {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload(draft, selected)),
         signal: controller.signal,
       });
+      if (!response.ok || (await response.json())?.success !== true) {
+        setStatus('failed');
+        return;
+      }
       onSent();
     } catch {
       setStatus('failed');
@@ -117,8 +147,9 @@ export default function ApplicationForm({ fromProfile, draft, setDraft, status, 
   return (
     <form className={styles.form} onSubmit={submit} noValidate>
       <p role="status">
-        {pending ? 'Sending your application…' : 'Allow about five minutes. One application covers all your chosen roles.'}
+        {pending ? 'Sending your application…' : 'All fields are required except the role-specific questions.'}
       </p>
+      {!online && <p className={styles.byEmail}>Online submission is temporarily unavailable. You can prepare your answers here and email them to <a href="mailto:hello@aram.org.uk">hello@aram.org.uk</a>.</p>}
       <fieldset disabled={pending} aria-busy={pending} className={styles.fields}>
         <legend className="sr-only">Your application</legend>
         <div className={styles.pair}>
@@ -216,13 +247,25 @@ export default function ApplicationForm({ fromProfile, draft, setDraft, status, 
       </fieldset>
       {status === 'failed' && (
         <p role="alert" className={styles.error} tabIndex={-1} ref={failure}>
-          {scriptUrl ? 'We couldn’t send your application. Please try again or email ' : 'Online applications are temporarily unavailable. Email '}
+          We couldn’t confirm receipt. Your answers are still here. Please try again or email{' '}
           <a href="mailto:hello@aram.org.uk">hello@aram.org.uk</a> with your preferred roles and answers.
         </p>
       )}
-      <button type="submit" className="button" disabled={pending}>
-        {pending ? 'Sending…' : 'Submit application'} <ArrowRight size={19} aria-hidden />
-      </button>
+      {online && <p>Submitting again with the same email replaces your previous application. Include every role you want to apply for.</p>}
+      {emailDraft ? (
+        <div className={styles.byEmail}>
+          <label htmlFor="email-copy">Copy your answers into an email to <a href="mailto:hello@aram.org.uk?subject=Aram%20volunteer%20application">hello@aram.org.uk</a>. Nothing has been sent yet.</label>
+          <textarea id="email-copy" ref={copy} readOnly value={emailDraft} rows={7} onFocus={event => event.target.select()} />
+          <button type="button" className="button" onClick={async () => {
+            try { await navigator.clipboard.writeText(emailDraft); setCopied(true); }
+            catch { copy.current?.focus(); copy.current?.select(); }
+          }}>{copied ? 'Answers copied' : 'Copy answers'}</button>
+        </div>
+      ) : (
+        <button type="submit" className="button" disabled={pending}>
+          {pending ? 'Sending…' : online ? 'Submit application' : 'Prepare email application'} <ArrowRight size={19} aria-hidden />
+        </button>
+      )}
     </form>
   );
 }
