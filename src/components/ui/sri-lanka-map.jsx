@@ -1,412 +1,219 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { MapContainer, GeoJSON, useMap } from 'react-leaflet';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
+import { useEffect, useRef, useState } from 'react';
+import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react';
+import { Minus, Plus, RotateCcw } from 'lucide-react';
 import { districtProjects, DISTRICT_TO_ARAM_REGION } from '@/data/districtProjects';
-import { DISTRICT_META, DISPLAY_NAMES, enrichGeoData } from '@/components/ui/map-utils';
+import { districts, project } from './map-utils';
+import styles from '@/app/research/atlas.module.css';
 
-/* ─── Colour palette ──────────────────────────────── */
-const STATUS_COLORS = {
-  active: '#6D4A9E',
-  planned: '#C4B1DD',
+const labels = {
+  JA: [241, 61, 146, 78],
+  KL: [244, 108, 376, 54],
+  MB: [229, 158, 131, 142],
+  VA: [285, 183, 133, 225],
+  MP: [304, 129, 415, 109],
+  TC: [361, 222, 452, 199],
+  BC: [424, 325, 487, 301],
+  AP: [444, 386, 502, 388],
+  NW: [311, 427, 168, 428],
 };
+const statuses = { active: 'Fieldwork', planned: 'Planned', other: 'No record' };
+const width = 640;
+const height = 610;
+const scales = [1, 1.6, 2.5, 4];
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
-const INACTIVE_COLOR = '#E5E5E0';
-
-function getDistrictFill(code, districtHighlights) {
-  if (districtHighlights) {
-    const highlight = districtHighlights[code];
-    if (highlight) return highlight.color;
-    return INACTIVE_COLOR;
-  }
-  const project = districtProjects[code];
-  if (project?.status === 'active') return STATUS_COLORS.active;
-  if (project?.status === 'planned') return STATUS_COLORS.planned;
-  return INACTIVE_COLOR;
-}
-
-/* ─── Styles (light theme) ───────────────────────── */
-function getStyle(feature, hoveredCode, selectedCode, selectedRegion, districtHighlights) {
-  const code = feature.properties.code;
-  const fill = getDistrictFill(code, districtHighlights);
-  const isSelected = selectedCode === code;
-  const isHovered = hoveredCode === code;
-  const hasHighlight = districtHighlights ? !!districtHighlights[code] : !!districtProjects[code];
-  const districtRegion = DISTRICT_TO_ARAM_REGION[code];
-  const isRegionHighlighted = !selectedCode && selectedRegion && districtRegion === selectedRegion;
-
-  if (isSelected) {
-    return {
-      fillColor: fill,
-      fillOpacity: 0.9,
-      color: '#1A1A1A',
-      weight: 3,
-      dashArray: ''
-    };
-  }
-
-  if (isRegionHighlighted) {
-    return {
-      fillColor: fill,
-      fillOpacity: hasHighlight ? 0.75 : 0.45,
-      color: 'rgba(255,255,255,0.85)',
-      weight: 1.5,
-      dashArray: '',
-    };
-  }
-
-  if (isHovered) {
-    return {
-      fillColor: fill,
-      fillOpacity: hasHighlight ? 0.8 : 0.5,
-      color: '#333',
-      weight: 2,
-      dashArray: '',
-    };
-  }
-
-  return {
-    fillColor: fill,
-    fillOpacity: hasHighlight ? 0.7 : 0.4,
-    color: '#D1D5DB',
-    weight: 1,
-    dashArray: '',
-  };
-}
-
-/* ─── Map controller (auto-fit bounds + invalidateSize) ── */
-function MapController({ geoData, selectedCode, selectedRegion, hasSidebar }) {
-  const map = useMap();
-
-  useEffect(() => {
-    map.scrollWheelZoom.disable();
-  }, [map]);
-
-  useEffect(() => {
-    const targetMin = hasSidebar ? 8 : 7;
-    map.setMinZoom(targetMin);
-    if (hasSidebar && map.getZoom() < 8) map.setZoom(8, { animate: true });
-  }, [hasSidebar, map]);
-
-  useEffect(() => {
-    if (!hasSidebar) return;
-
-    const container = map.getContainer();
-    let lastStepTs = 0;
-
-    const handleWheel = (e) => {
-      const delta = e.deltaY;
-      const zoom = map.getZoom();
-      const atMin = zoom <= map.getMinZoom();
-      const atMax = zoom >= map.getMaxZoom();
-      const scrollingDown = delta > 0;
-      const scrollingUp = delta < 0;
-
-      if ((atMin && scrollingDown) || (atMax && scrollingUp)) return;
-
-      const now = performance.now();
-      if (now - lastStepTs < 120) {
-        e.preventDefault();
-        return;
-      }
-
-      e.preventDefault();
-      lastStepTs = now;
-
-      if (scrollingUp) {
-        map.zoomIn(1, { animate: true });
-      } else if (scrollingDown) {
-        map.zoomOut(1, { animate: true });
-      }
-    };
-
-    container.addEventListener('wheel', handleWheel, { passive: false });
-    return () => {
-      container.removeEventListener('wheel', handleWheel);
-    };
-  }, [hasSidebar, map]);
-
-  useEffect(() => {
-    map.invalidateSize();
-    const t = setTimeout(() => map.invalidateSize(), 300);
-    return () => clearTimeout(t);
-  }, [map]);
-
-  useEffect(() => {
-    const t1 = setTimeout(() => map.invalidateSize(), 100);
-    const t2 = setTimeout(() => map.invalidateSize(), 350);
-    const t3 = setTimeout(() => map.invalidateSize(), 600);
-    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
-  }, [hasSidebar, map]);
-
-  useEffect(() => {
-    if (!geoData) return;
-
-    const doFit = () => {
-      if (selectedCode) {
-        const feature = geoData.features.find(f => f.properties.code === selectedCode);
-        if (feature) {
-          const layer = L.geoJSON(feature);
-          map.fitBounds(layer.getBounds(), { padding: [60, 60], maxZoom: 10, animate: true, duration: 0.6 });
-          return;
+export function ProjectStatus({ status = 'other' }) {
+  return (
+    <span className={styles.status}>
+      <span data-swatch={status} aria-hidden="true">
+        {status === 'planned' &&
+          <svg viewBox="0 0 72 72"><rect width="72" height="72" fill="url(#planned)" /></svg>
         }
-      }
+      </span>
+      {statuses[status]}
+    </span>
+  );
+}
 
-      if (selectedRegion) {
-        const regionFeatures = geoData.features.filter((f) => DISTRICT_TO_ARAM_REGION[f.properties.code] === selectedRegion);
-        if (regionFeatures.length > 0) {
-          const regionLayer = L.geoJSON({ type: 'FeatureCollection', features: regionFeatures });
-          map.fitBounds(regionLayer.getBounds(), { padding: [50, 50], maxZoom: 9, animate: true, duration: 0.6 });
-          return;
-        }
-      }
+function framing(x, y, scale) {
+  const w = width / scale, h = height / scale;
+  return [clamp(x - w / 2, 0, width - w), clamp(y - h / 2, 0, height - h), w, h].join(' ');
+}
 
-      const full = L.geoJSON(geoData);
-      map.fitBounds(full.getBounds(), { padding: [10, 10], animate: true });
+function MapGrid() {
+  return (
+    <g aria-hidden="true" className={styles.grid}>
+      {[80, 81, 82].map(longitude => {
+        const x = project([longitude, 0])[0];
+        return <g key={longitude}>
+          <path d={`M${x},0 v${height}`} />
+          <text x={x} y="599" textAnchor="middle">{longitude}° E</text>
+        </g>;
+      })}
+      {[6, 7, 8, 9].map(latitude => {
+        const y = project([0, latitude])[1];
+        return <g key={latitude}>
+          <path d={`M0,${y} h${width}`} />
+          <text x="15" y={y - 9}>{latitude}° N</text>
+        </g>;
+      })}
+    </g>
+  );
+}
+
+function Callout({ district }) {
+  const [pinX, pinY, x, y] = labels[district.code];
+  const alignRight = x < pinX;
+  const touchWidth = district.name.length * 12 + 18;
+  return (
+    <g className={styles.callout} style={{ '--cue': pinY + 'ms' }} aria-hidden="true">
+      <rect x={alignRight ? x - touchWidth : x} y={y - 24} width={touchWidth} height="48" />
+      <path pathLength="1" d={`M${pinX},${pinY} L${x + (alignRight ? 30 : -30)},${y} H${x}`} />
+      <circle cx={pinX} cy={pinY} r="5.5" />
+      <text x={x + (alignRight ? -9 : 9)} y={y} dy=".33em" textAnchor={alignRight ? 'end' : 'start'}>{district.name}</text>
+    </g>
+  );
+}
+
+export default function SriLankaMap({ shapes, district, area, preview, onSelect, onReset }) {
+  const map = useRef(null);
+  const drag = useRef(null);
+  const [hover, setHover] = useState('');
+  const [focus, setFocus] = useState('');
+  const [zoom, setZoom] = useState(null);
+  const reduced = useReducedMotion();
+  const scope = district?.code || area?.id || '';
+  if (zoom && zoom.scope !== scope) setZoom(null);
+  const level = zoom?.level ?? (district ? 2 : 0);
+  const highlightedRegion = preview || area?.id;
+  const scale = scales[level];
+  const centre = shapes.find(shape => shape.code === district?.code);
+  const initialView = framing(centre?.x ?? width / 2, centre?.y ?? height / 2, scale);
+  const box = useMotionValue(initialView);
+  const current = districts.find(item => item.code === (focus || hover)) || district;
+
+  useEffect(() => {
+    if (box.get() === initialView) return;
+    // Even a zero-duration animation can finish after a quick Escape.
+    if (reduced) {
+      box.jump(initialView);
+      return;
+    }
+    const animation = animate(box, initialView, { duration: .46, ease: [.22, .75, .16, 1] });
+    return () => animation.stop();
+  }, [box, initialView, reduced]);
+
+  function changeLevel(delta) {
+    setZoom({ scope, level: clamp(level + delta, 0, scales.length - 1) });
+  }
+
+  function startPan(event) {
+    drag.current = null;
+    if (!level || !event.isPrimary || event.button !== 0) return;
+    const [x, y, w, h] = box.get().split(' ').map(Number);
+    drag.current = {
+      id: event.pointerId, px: event.clientX, py: event.clientY, x: x + w / 2, y: y + h / 2,
+      units: 1 / map.current.getScreenCTM().a,
     };
-
-    const t = setTimeout(doFit, hasSidebar ? 400 : 50);
-    return () => clearTimeout(t);
-  }, [selectedCode, selectedRegion, geoData, map, hasSidebar]);
-
-  return null;
-}
-
-/* ─── Zoom Control ─────────────────────────────────── */
-function ZoomControl() {
-  const map = useMap();
-  return (
-    <div className="absolute bottom-16 right-4 z-[400] flex flex-col gap-1">
-      <button
-        onClick={() => map.zoomIn()}
-        className="w-8 h-8 bg-white border border-gray-200 rounded-lg shadow-md flex items-center justify-center text-gray-500 hover:text-gray-900 transition-colors text-lg font-medium"
-        aria-label="Zoom in"
-      >
-        +
-      </button>
-      <button
-        onClick={() => map.zoomOut()}
-        className="w-8 h-8 bg-white border border-gray-200 rounded-lg shadow-md flex items-center justify-center text-gray-500 hover:text-gray-900 transition-colors text-lg font-medium"
-        aria-label="Zoom out"
-      >
-        -
-      </button>
-    </div>
-  );
-}
-
-/* ─── Main map component ──────────────────────────── */
-export default function SriLankaMap({
-  selectedRegion,
-  onSelectRegion,
-  selectedDistrict,
-  onSelectDistrict,
-  hasSidebar = false,
-  districtHighlights = null,
-  legendItems = null,
-}) {
-  const [geoData, setGeoData] = useState(null);
-  const [geoError, setGeoError] = useState(false);
-  const [hoveredCode, setHoveredCode] = useState(null);
-  const geoRef = useRef(null);
-
-  useEffect(() => {
-    fetch('/geo/gadm41_LKA_1.json')
-      .then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json();
-      })
-      .then(geo => {
-        enrichGeoData(geo);
-        setGeoData(geo);
-      })
-      .catch(() => setGeoError(true));
-  }, []);
-
-  const handleDistrictClick = useCallback((code) => {
-    onSelectDistrict(code === selectedDistrict ? null : code);
-  }, [selectedDistrict, onSelectDistrict]);
-
-  const onEachFeature = useCallback((feature, layer) => {
-    const code = feature.properties.code;
-
-    layer.on({
-      mouseover: (e) => {
-        setHoveredCode(code);
-        const hoverStyle = getStyle(feature, code, selectedDistrict, selectedRegion, districtHighlights);
-        e.target.setStyle(hoverStyle);
-        e.target.bringToFront();
-      },
-      mouseout: (e) => {
-        setHoveredCode(null);
-        const normalStyle = getStyle(feature, null, selectedDistrict, selectedRegion, districtHighlights);
-        e.target.setStyle(normalStyle);
-      },
-      click: () => handleDistrictClick(code),
-    });
-  }, [handleDistrictClick, selectedDistrict, selectedRegion, districtHighlights]);
-
-  const styleFn = useCallback(
-    (feature) => getStyle(feature, null, selectedDistrict, selectedRegion, districtHighlights),
-    [selectedDistrict, selectedRegion, districtHighlights]
-  );
-
-  const geoKey = `districts-${selectedDistrict || 'none'}-${selectedRegion || 'all'}-${districtHighlights ? Object.keys(districtHighlights).join(',') : 'default'}`;
-
-  if (geoError) {
-    return (
-      <div className="w-full h-full flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <p className="text-gray-500 text-sm font-medium mb-1">Unable to load map data</p>
-          <p className="text-gray-400 text-xs">Please refresh the page to try again.</p>
-        </div>
-      </div>
-    );
   }
 
-  if (!geoData) {
-    return (
-      <div className="w-full h-full flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <div className="w-8 h-8 border-2 border-gray-200 border-t-[#6D4A9E] rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-gray-400 text-sm">Loading map...</p>
-        </div>
-      </div>
-    );
+  function pan(event) {
+    const origin = drag.current;
+    if (!origin || origin.id !== event.pointerId || !event.buttons) return;
+    const dx = event.clientX - origin.px;
+    const dy = event.clientY - origin.py;
+    if (!origin.moved && Math.hypot(dx, dy) < 5) return;
+    if (!origin.moved) {
+      origin.moved = true;
+      setHover('');
+      map.current.setPointerCapture(event.pointerId);
+      box.stop();
+    }
+    box.set(framing(origin.x - dx * origin.units, origin.y - dy * origin.units, scale));
   }
 
-  const defaultLegend = [
-    { color: STATUS_COLORS.active, label: 'Active', count: Object.values(districtProjects).filter(d => d.status === 'active').length },
-    { color: STATUS_COLORS.planned, label: 'Planned', count: Object.values(districtProjects).filter(d => d.status === 'planned').length },
-    { color: INACTIVE_COLOR, label: 'No operations', count: 25 - Object.keys(districtProjects).length },
-  ];
-
-  const legend = legendItems || defaultLegend;
+  function handleKey(event, index) {
+    const { key } = event;
+    const next = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[key];
+    if (next) {
+      const target = districts[(index + next + districts.length) % districts.length];
+      if (level) setZoom({ scope, level: 0 });
+      map.current.querySelector(`[data-code="${target.code}"]`).focus({ preventScroll: true });
+    } else if (key === 'Enter' || key === ' ') onSelect(districts[index].code, true);
+    else if (key === '+' || key === '-') changeLevel(key === '+' ? 1 : -1);
+    else if (key === 'Escape') {
+      setZoom(null);
+      onReset();
+    } else return;
+    event.preventDefault();
+  }
 
   return (
-    <div className="relative w-full h-full overflow-hidden">
-      <MapContainer
-        center={[7.8731, 80.7718]}
-        zoom={8}
-        className="w-full h-full"
-        zoomControl={false}
-        scrollWheelZoom={false}
-        dragging={true}
-        doubleClickZoom={true}
-        touchZoom={true}
-        attributionControl={false}
-        style={{ background: '#F5F5F0' }}
-        minZoom={7}
-        maxZoom={11}
-        maxBounds={[
-          [5.0, 78.5],
-          [10.5, 83.0],
-        ]}
+    <figure className={styles.chart} id="atlas-chart" aria-label="Interactive district map of Sri Lanka">
+      <div className={styles.chartTop}>
+        <span className="label">{current?.name || area?.name || 'Choose a district'}</span>
+        <span className={styles.north} aria-hidden="true">N<svg viewBox="0 0 22 28"><path d="M11 1 21 26 11 20 1 26Z" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M11 1V20L1 26Z" fill="currentColor" /></svg></span>
+      </div>
+      <span id="district-guide" className="sr-only">Use the arrow keys to browse districts alphabetically, then press Enter. You can also use the district list.</span>
+      <motion.svg
+        ref={map} className={styles.island} aria-label="Sri Lanka’s 25 districts"
+        role="group" aria-describedby="district-guide"
+        viewBox={box} data-zoomed={level > 0}
+        onPointerDown={startPan} onPointerMove={pan}
+        onPointerLeave={() => setHover('')} onPointerCancel={() => { drag.current = null; }}
       >
-
-        <GeoJSON
-          key={geoKey}
-          ref={geoRef}
-          data={geoData}
-          style={styleFn}
-          onEachFeature={onEachFeature}
-        />
-
-        <MapController geoData={geoData} selectedCode={selectedDistrict} selectedRegion={selectedRegion} hasSidebar={hasSidebar} />
-        <ZoomControl />
-      </MapContainer>
-
-      {hoveredCode && (
-        <DistrictTooltip
-          code={hoveredCode}
-          geoData={geoData}
-          districtHighlights={districtHighlights}
-        />
-      )}
-
-      {/* Legend */}
-      <div className="absolute bottom-4 left-4 z-[400] bg-white rounded-xl border border-gray-200 shadow-lg px-4 py-3">
-        <p className="text-[10px] font-mono uppercase tracking-wider text-gray-400 mb-2">
-          District Status
-        </p>
-        {legend.map(item => (
-          <div key={item.label} className="flex items-center gap-2 py-0.5">
-            <span className="w-3 h-3 rounded-sm shrink-0" style={{ backgroundColor: item.color }} />
-            <span className="text-xs text-gray-600 font-medium">
-              {item.label}
-              {item.count != null && (
-                <span className="text-gray-400 font-normal ml-1">({item.count})</span>
-              )}
-            </span>
-          </div>
-        ))}
+        <defs>
+          {shapes.map(shape =>
+            <path key={shape.code} id={'coast-' + shape.code} d={shape.d} />
+          )}
+          <pattern id="planned-muted" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+            <rect width="24" height="24" fill="#f3edfb" />
+            <path d="M8 0V24" stroke="#bbadd1" strokeWidth="8" />
+          </pattern>
+          <pattern id="planned" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+            <rect width="24" height="24" fill="#f3edfb" />
+            <path d="M8 0V24" stroke="#7853a6" strokeWidth="8" />
+          </pattern>
+        </defs>
+        {!level && <MapGrid />}
+        {districts.map((item, index) => {
+          const { code, name } = item;
+          const status = districtProjects[code]?.status || 'other';
+          const selected = district?.code === code;
+          return (
+            <g key={code} data-code={code} data-status={status}
+              className={styles.district}
+              role="button"
+              aria-label={`${name} district, ${statuses[status]}`}
+              aria-pressed={selected}
+              tabIndex={code === (focus || district?.code || 'JA') ? 0 : -1}
+              data-muted={Boolean(highlightedRegion && DISTRICT_TO_ARAM_REGION[code] !== highlightedRegion)}
+              data-hovered={hover === code}
+              onFocus={event => { if (event.currentTarget.matches(':focus-visible')) setFocus(code); }}
+              onBlur={() => setFocus('')}
+              onPointerMove={event => { if (event.pointerType === 'mouse' && !event.buttons && hover !== code) setHover(code); }}
+              onPointerLeave={() => setHover('')}
+              onClick={() => { setHover(''); if (!drag.current?.moved) onSelect(code); }}
+              onKeyDown={event => handleKey(event, index)}
+            >
+              <use href={'#coast-' + code} transform="scale(.25)" className={styles.land} />
+              {!level && labels[code] && <Callout district={item} />}
+            </g>
+          );
+        })}
+      </motion.svg>
+      <div className={styles.zoom} role="group" aria-label="Map controls">
+        <button type="button" aria-label="Zoom out" disabled={!level} onClick={() => changeLevel(-1)}><Minus size={18}/></button>
+        <button type="button" aria-label="Zoom in" disabled={level === scales.length - 1} onClick={() => changeLevel(1)}><Plus size={18}/></button>
+        <button type="button" aria-label="Reset map" disabled={!level && !scope} onClick={() => { setZoom(null); onReset(); }}><RotateCcw size={17}/></button>
       </div>
-
-      {/* Selected district indicator */}
-      {selectedDistrict && (
-        <button
-          onClick={() => { onSelectDistrict(null); onSelectRegion(null); }}
-          className="absolute top-4 left-4 z-[400] flex items-center gap-1.5 text-sm bg-white border border-gray-200 rounded-lg px-3 py-2 shadow-md text-gray-500 hover:text-gray-900 transition-colors"
-        >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-          All Districts
-        </button>
-      )}
-    </div>
-  );
-}
-
-/* ─── Tooltip component (light theme) ────────────── */
-function DistrictTooltip({ code, geoData, districtHighlights }) {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const feature = geoData.features.find(f => f.properties.code === code);
-  const highlight = districtHighlights?.[code];
-  const project = districtProjects[code];
-
-  useEffect(() => {
-    const handler = (e) => setPos({ x: e.clientX, y: e.clientY });
-    window.addEventListener('mousemove', handler);
-    return () => window.removeEventListener('mousemove', handler);
-  }, []);
-
-  if (!feature) return null;
-
-  return (
-    <div
-      className="fixed z-[2000] pointer-events-none"
-      style={{ left: pos.x + 16, top: pos.y - 12 }}
-    >
-      <div className="bg-white rounded-lg px-3.5 py-2.5 shadow-xl border border-gray-200">
-        <p className="font-semibold text-sm text-gray-900">{feature.properties.name}</p>
-        <p className="text-gray-400 text-xs">{feature.properties.province} Province</p>
-        {districtHighlights ? (
-          highlight ? (
-            <p className="text-xs mt-1 font-medium" style={{ color: highlight.color }}>
-              {highlight.label}
-            </p>
-          ) : (
-            <p className="text-gray-400 text-xs mt-1">No ventures in this district</p>
-          )
-        ) : (
-          <>
-            {project?.status === 'active' && (
-              <p className="text-[#6D4A9E] text-xs mt-1 font-medium">
-                Active: {project.projects.length} {project.projects.length === 1 ? 'project' : 'projects'}
-              </p>
-            )}
-            {project?.status === 'planned' && (
-              <p className="text-purple-500 text-xs mt-1 font-medium">Planned expansion</p>
-            )}
-            {!project && (
-              <p className="text-gray-400 text-xs mt-1">No current operations</p>
-            )}
-          </>
-        )}
-      </div>
-    </div>
+      <figcaption className={styles.caption}>
+        <ul aria-label="Map key">
+          {Object.keys(statuses).map(status => <li key={status}><ProjectStatus status={status} /></li>)}
+        </ul>
+      </figcaption>
+    </figure>
   );
 }

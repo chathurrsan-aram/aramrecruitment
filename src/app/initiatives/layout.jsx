@@ -1,7 +1,6 @@
-export const metadata = {
-  title: { default: 'Initiatives', template: '%s | Aram' },
-  description: 'Long-term projects in Sri Lanka: microcredit, pen pals, mentorship and the activities delivered on our trips.',
-};
+import { pageMeta } from '@/lib/site';
+
+export const metadata = pageMeta('/initiatives', 'Our initiatives', 'Explore virtual mentorship, the Pen Pal Project and Vanni Hope’s lending groups, with practical workshop notes from Aram trips.');
 
 export default function Layout({ children }) {
   return children;

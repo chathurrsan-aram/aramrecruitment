@@ -1,0 +1,72 @@
+.intro, .story, .approach, .timeline { display: grid; grid-template-columns: 1fr 1.18fr; gap: clamp(40px,8vw,144px); }
+.intro { align-items: end; grid-template-columns: 1.6fr 1fr; padding: clamp(62px,7.4vw,136px) 0 clamp(42px,5.4vw,100px); }
+.intro > p { padding-bottom: .3em; max-width: 35ch; }
+.intro h1 { max-width: 13ch; }
+.intro div > p { color: var(--purple); margin-bottom: 1.7rem; }
+.pair { display: grid; grid-template-columns: 1.42fr 1fr; column-gap: clamp(6px,1vw,18px); }
+.pair img { height: clamp(320px,36vw,760px); width: 100%; object-fit: cover; }
+.pair img:first-child { object-position: 74% 44%; }
+.story, .approach, .timeline { padding-block: var(--space); }
+.story h2 { max-width: 12ch; }
+.storyCopy { font-size: clamp(1.125rem,1.47vw,1.5rem); line-height: 1.56; letter-spacing: -.02em; max-width: 50ch; }
+.storyCopy p + p { margin-top: 1.15em; }
+.storyCopy a { text-decoration: underline; text-underline-offset: .2em; color: var(--purple); }
+.name { background: var(--aubergine); color: var(--paper); }
+.nameGrid { display: grid; grid-template-columns: 1fr 3.05fr 2fr; align-items: start; gap: 3vw; padding-block: clamp(66px,7vw,144px); }
+.nameGrid > p:first-child { color: var(--orchid); }
+.nameGrid h2 { font-size: clamp(1.65rem,3vw,3.45rem); line-height: 1.35; font-weight: 600; }
+.nameGrid div p { font-size: clamp(1.1rem,1.56vw,1.75rem); }
+.nameGrid div p:first-of-type { margin-top: 1rem; color: #cfb7fa; }
+.nameGrid > p:last-child { font-size: clamp(1.05rem,1.32vw,1.48rem); }
+.nameGrid cite { font-style: normal; }
+.approach { align-items: start; }
+.approach img { width: 100%; margin-top: clamp(32px,3.6vw,62px); aspect-ratio: 1.46; object-fit: cover; }
+.methods { border-top: 1px solid var(--rule); }
+.methods details { border-bottom: 1px solid var(--rule); }
+.methods summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 18px; list-style: none;
+  font-size: clamp(1.5rem,2.25vw,2.55rem); font-weight: 610; letter-spacing: -.046em;
+  line-height: 1.2; padding: clamp(24px,2vw,38px) 0; transition: color .24s;
+}
+.methods summary::-webkit-details-marker { display: none; }
+.methods summary svg { width: 1em; height: 1em; flex-shrink: 0; transition: transform .35s var(--ease); stroke-width: 1.55; }
+.methods summary:hover, .methods details[open] summary { color: var(--purple); }
+.methods details[open] summary svg { transform: rotate(45deg); }
+.methods details[open] div { animation: reveal .46s var(--ease); }
+.methods details div { padding: 0 4% 28px 0; }
+.methods p, .timeline p { color: var(--muted); font-size: clamp(1.05rem,1.29vw,1.4rem); line-height: 1.58; max-width: 50ch; }
+.methods a, .timeline a { margin-top: 1rem; }
+@keyframes reveal { from { opacity: .35; transform: translateY(6px); } }
+.history { background: #f1edf7; }
+.timeline { grid-template-columns: 1fr 2.3fr; }
+.timeline h2 { position: sticky; top: calc(var(--nav-h) + 48px); }
+.timeline li { display: grid; grid-template-columns: 26% 1fr; padding-bottom: 3vw; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li + li { border-top: 1px solid #c4b8d4; padding-top: 3vw; }
+.timeline time { font-size: clamp(2rem,4.1vw,4.2rem); color: var(--purple); font-weight: 540; line-height: 1; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.timeline h3 { font-size: clamp(1.5rem,2.12vw,2.4rem); font-weight: 650; line-height: 1.15; margin-bottom: .7em; letter-spacing: -.045em; }
+@media (max-width: 980px) {
+  .intro { grid-template-columns: 1.35fr 1fr; gap: 4vw; }
+  .intro h1 { font-size: 6.95vw; }
+  .nameGrid { grid-template-columns: 1.28fr 1fr; }
+  .nameGrid > p:first-child { grid-column: 1/-1; }
+  .timeline { grid-template-columns: 1fr 2.6fr; gap: 5vw; }
+}
+@media (max-width: 740px) {
+  .intro, .story, .nameGrid, .approach, .timeline { grid-template-columns: 1fr; gap: 26px; }
+  .intro { padding-block: 48px 34px; }
+  .intro h1 { font-size: clamp(2.9rem,12.5vw,4.6rem); }
+  .intro div > p { margin-bottom: 1.1rem; }
+  .intro > p { padding-bottom: 0; }
+  .pair { grid-template-columns: 1.6fr 1fr; }
+  .pair img { height: 63vw; }
+  .pair img:first-child { object-position: 77% center; }
+  .story h2 { max-width: 16ch; }
+  .nameGrid h2 { font-size: clamp(1.37rem,6.25vw,2rem); }
+  .timeline h2 { position: static; }
+  .timeline li { display: block; padding: 28px 0; }
+  .timeline li + li { padding-top: 34px; }
+  .timeline time { display: block; margin-bottom: 13px; font-size: 1.4rem; letter-spacing: -.035em; font-weight: 620; }
+  .timeline h3 { margin-bottom: .5em; }
+  .timeline a { margin-top: .6rem; }
+}

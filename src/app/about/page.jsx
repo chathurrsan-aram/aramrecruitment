@@ -1,257 +1,100 @@
-'use client';
-
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Reveal, DrawPath } from '@/components/ui/motion';
+import Link from 'next/link';
+import { ArrowRight, Plus } from 'lucide-react';
 import { timelineEvents } from '@/data/timeline';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import NextStory from '@/components/site/NextStory';
+import Reveal from '@/components/site/Reveal';
+import styles from './about.module.css';
 
-/* ─── Hero ─────────────────────────────────────────── */
-function AboutHero() {
-  return (
-    <section className="pt-32 pb-20 md:pt-40 md:pb-28 bg-aram-warm-50">
-      <div className="max-w-3xl mx-auto px-6 text-center">
-        <Reveal>
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-aram-green-900 mb-6">
-            About <span className="text-aram-purple">Aram</span>
-          </h1>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <p className="text-lg text-aram-warm-500 leading-relaxed">
-            A youth-led movement connecting the Sri Lankan Tamil diaspora with communities on the ground, because presence, not just funding, creates lasting change.
-          </p>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
+const approach = [
+  {
+    title: 'Discovery',
+    copy: 'Before each trip, we ask local teams what they are already working on. We plan workshops together, then spend time in the places where those plans have to work. That can mean sitting in on a class or following a student team as they test a business idea.',
+    href: '/trip',
+    action: 'Join us on the road',
+  },
+  {
+    title: 'Research and insights',
+    copy: 'Volunteers write down what they see and hear, including the questions they leave with. Our map connects those notes to places and partners. In our essays, we take a closer look at one subject, such as how women organise their own savings groups.',
+    href: '/research',
+    action: 'Explore the field notes',
+  },
+  {
+    title: 'Long-term initiatives',
+    copy: 'A video call is only useful if somebody is there at both ends. Local staff get the room ready, volunteers prepare a session and students tell us what they want to cover next. We look for work that people on both sides can keep up.',
+    href: '/initiatives',
+    action: 'See our initiatives',
+  },
+];
 
-/* ─── Who We Are ───────────────────────────────────── */
-function WhoWeAre() {
-  return (
-    <section className="py-24 md:py-32 bg-white">
-      <div className="max-w-3xl mx-auto px-6">
-        <Reveal>
-          <p className="font-body text-sm font-semibold uppercase tracking-[0.15em] text-aram-warm-400 mb-4">
-            Who We Are
-          </p>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="text-lg text-aram-warm-500 leading-relaxed mb-6">
-            The Aram Initiative is a youth-led movement connecting the Sri Lankan Tamil diaspora with communities on the ground. Founded by young UK professionals, we believe that presence, not just funding, creates lasting change.
-          </p>
-        </Reveal>
-        <Reveal delay={0.2}>
-          <p className="text-lg text-aram-warm-500 leading-relaxed">
-            Through annual volunteering trips, grassroots research, and long-term development initiatives, we bridge the gap between diaspora expertise and local needs across healthcare, education, technology, wellbeing, special educational needs, and economic development.
-          </p>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ─── Our Model (Interactive) ──────────────────────── */
-function OurModel() {
-  const [expanded, setExpanded] = useState(null);
-
-  const pillars = [
-    {
-      id: 'discovery',
-      icon: '🔍',
-      title: 'Discovery',
-      color: '#40916C',
-      summary: 'Annual trips to observe, connect, and understand community needs first-hand.',
-      details: [
-        'Annual volunteering trips with 20–40 young professionals and students',
-        'Community engagement across healthcare, education, SEN, technology, wellbeing, and economic development',
-        'Structured observation frameworks to capture field insights',
-        'Building trust-based relationships with local partners',
-        'Identifying systemic challenges that go beyond surface-level problems',
-      ],
-    },
-    {
-      id: 'research',
-      icon: '🔬',
-      title: 'Research & Insights',
-      color: '#6D4A9E',
-      summary: 'Translating field observations into data-driven, publishable insights.',
-      details: [
-        'Converting trip observations into structured research pieces',
-        'Publishing thought leadership on Substack and independent platforms',
-        'Building a living knowledge base organised by sector, region, and partner',
-        'Collaborating with academics and sector experts for rigorous analysis',
-        'Creating actionable recommendations for partners and stakeholders',
-      ],
-    },
-    {
-      id: 'initiatives',
-      icon: '🚀',
-      title: 'Long-term Initiatives',
-      color: '#C85C5C',
-      summary: 'Sustainable projects tackling systemic issues identified through our research.',
-      details: [
-        'Microcredit revolving fund for women\'s self-help groups in eastern Sri Lanka',
-        'Virtual mentorship programme connecting UK professionals with Sri Lankan students',
-        'Pen pal project bridging UK and Sri Lankan young people',
-        'Partner capacity building: training, resources, and ongoing support',
-        'Year-round engagement beyond the annual trip window',
-      ],
-    },
-  ];
-
-  return (
-    <section className="py-24 md:py-32 bg-aram-warm-50">
-      <div className="max-w-5xl mx-auto px-6">
-        <Reveal className="text-center mb-16">
-          <p className="font-body text-sm font-semibold uppercase tracking-[0.15em] text-aram-warm-400 mb-3">
-            Our Approach
-          </p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-aram-green-900">
-            Three Pillars, One Mission
-          </h2>
-        </Reveal>
-
-        {/* SVG connecting arrows */}
-        <div className="hidden md:block mb-12">
-          <svg viewBox="0 0 800 40" className="w-full max-w-3xl mx-auto" style={{ overflow: 'visible' }}>
-            <DrawPath d="M 100 20 L 380 20" color="#E8E4DE" strokeWidth={2} duration={1} />
-            <DrawPath d="M 420 20 L 700 20" color="#E8E4DE" strokeWidth={2} duration={1} />
-            <DrawPath d="M 375 15 L 390 20 L 375 25" color="#E8E4DE" strokeWidth={2} duration={0.5} />
-            <DrawPath d="M 695 15 L 710 20 L 695 25" color="#E8E4DE" strokeWidth={2} duration={0.5} />
-          </svg>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {pillars.map((p) => (
-            <motion.div
-              key={p.id}
-              layout
-              className="rounded-xl border border-aram-warm-200 bg-white p-6 cursor-pointer transition-colors hover:border-aram-purple"
-              onClick={() => setExpanded(expanded === p.id ? null : p.id)}
-            >
-              <motion.div layout="position">
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-xl"
-                  style={{ backgroundColor: `${p.color}15` }}
-                >
-                  {p.icon}
-                </div>
-                <h3 className="font-display text-lg font-bold text-aram-green-900 mb-2">{p.title}</h3>
-                <p className="text-sm text-aram-warm-500 leading-relaxed">{p.summary}</p>
-              </motion.div>
-
-              <AnimatePresence>
-                {expanded === p.id && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
-                  >
-                    <ul className="mt-4 pt-4 border-t border-aram-warm-200 space-y-2">
-                      {p.details.map((d, i) => (
-                        <li key={i} className="flex gap-2 text-sm text-aram-warm-500">
-                          <span className="text-aram-purple mt-1">•</span>
-                          {d}
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              <div className="flex items-center gap-1 mt-4 text-xs text-aram-warm-400">
-                {expanded === p.id ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                {expanded === p.id ? 'Less' : 'More'}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─── Timeline ─────────────────────────────────────── */
-function Timeline() {
-  return (
-    <section className="py-24 md:py-32 bg-white">
-      <div className="max-w-4xl mx-auto px-6">
-        <Reveal className="text-center mb-16">
-          <p className="font-body text-sm font-semibold uppercase tracking-[0.15em] text-aram-warm-400 mb-3">
-            Our Journey
-          </p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-aram-green-900">
-            From Idea to Movement
-          </h2>
-        </Reveal>
-
-        <div className="relative">
-          <div className="absolute left-1/2 top-0 bottom-0 w-px bg-aram-warm-200 hidden md:block" />
-          <div className="absolute left-6 top-0 bottom-0 w-px bg-aram-warm-200 md:hidden" />
-
-          <div className="space-y-12 md:space-y-16">
-            {timelineEvents.map((event, i) => (
-              <Reveal key={event.id} delay={i * 0.1} direction={event.side === 'left' ? 'left' : 'right'}>
-                <div className={`relative flex items-start gap-6 md:gap-0 ${
-                  event.side === 'right' ? 'md:flex-row-reverse' : ''
-                }`}>
-                  <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 z-10">
-                    <motion.div
-                      className={`w-4 h-4 rounded-full border-2 ${
-                        event.isFuture
-                          ? 'border-aram-warm-300 bg-white'
-                          : 'border-aram-purple bg-aram-purple'
-                      }`}
-                      whileInView={{ scale: [0.5, 1.2, 1] }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: 0.2 }}
-                    />
-                  </div>
-
-                  <div className="md:hidden flex-shrink-0">
-                    <div className={`w-3 h-3 rounded-full mt-2 ${
-                      event.isFuture ? 'bg-aram-warm-300' : 'bg-aram-purple'
-                    }`} />
-                  </div>
-
-                  <div className={`md:w-[calc(50%-2rem)] ${
-                    event.side === 'right' ? 'md:text-left md:ml-auto md:pl-12' : 'md:text-right md:mr-auto md:pr-12'
-                  }`}>
-                    <span className={`font-mono text-xs ${
-                      event.isFuture ? 'text-aram-warm-300' : 'text-aram-purple'
-                    }`}>
-                      {event.date}
-                    </span>
-                    <h3 className={`font-display text-lg font-bold mt-1 mb-2 ${
-                      event.isFuture ? 'text-aram-warm-400' : 'text-aram-green-900'
-                    }`}>
-                      {event.title}
-                    </h3>
-                    <p className="text-sm text-aram-warm-500 leading-relaxed">
-                      {event.description}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─── Page ─────────────────────────────────────────── */
 export default function AboutPage() {
   return (
-    <div>
-      <AboutHero />
-      <WhoWeAre />
-      <OurModel />
-      <Timeline />
-    </div>
+    <>
+      <section className={`wrap ${styles.intro}`}>
+        <div>
+          <p className="label">About Aram</p>
+          <h1 className="display">It started in a group chat.</h1>
+        </div>
+        <p className="lead">A few friends in the UK wanted to get to know Sri Lanka for themselves. Four trips later, our group includes students and young professionals across the Tamil diaspora.</p>
+      </section>
+      <div className={styles.pair}>
+        <img src="/field/smile.webp" alt="Two women sharing a smile during an Aram workshop" fetchPriority="high" width="1280" height="720"/>
+        <img src="/field/road.webp" alt="Students walking uphill together on a road in Nanu Oya" width="1680" height="946"/>
+      </div>
+      <section className={`wrap ${styles.story}`}>
+        <h2 className="title">The places our parents left</h2>
+        <Reveal className={styles.storyCopy}>
+          <p>Many of our parents left the North, the East and the Hill Country of Sri Lanka during the war. They built lives abroad, kept in touch with family and sent money home.</p>
+          <p>We grew up knowing the names of towns and villages. We could picture the roads our parents walked to school. But how many of us knew anyone our age walking those roads today?</p>
+          <p>In January 2023, a group of us started planning a trip. We wanted to meet other young people, find out what they cared about and see what we could work on together.</p>
+          <p>That group became the Aram Initiative, the youth arm of <a href="https://tamilaid.org/">Tamil Aid</a>, a registered UK charity. Today Aram has about 150 members and more than 600 people have donated to our work.</p>
+        </Reveal>
+      </section>
+      <section className={styles.name}>
+        <div className={`wrap ${styles.nameGrid}`}>
+          <p className="label">Our name</p>
+          <div>
+            <h2 lang="ta">அறம் செய விரும்பு</h2>
+            <p>Aram Seya Virumbu</p>
+            <p>The desire to do good.</p>
+          </div>
+          <p>We take our name from the opening line of the Tamil poet Avvaiyar’s <cite>Aathichoodi</cite>. Many of us learnt it as children. Aram is our way of putting it into practice.</p>
+        </div>
+      </section>
+      <section className={`wrap ${styles.approach}`}>
+        <div>
+          <h2 className="title">How we work</h2>
+          <img loading="lazy" src="/field/planning.webp" alt="Volunteers talking through a proposal at a planning session in London" width="1680" height="946"/>
+        </div>
+        <div className={styles.methods}>
+          {approach.map(({title, copy, href, action}, i) => (
+            <details key={title} open={i === 0} name="approach">
+              <summary>{title} <Plus aria-hidden="true"/></summary>
+              <div>
+                <p>{copy}</p>
+                <Link className="text-link" href={href}>{action} <ArrowRight size={18}/></Link>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+      <section className={styles.history}>
+        <div className={`wrap ${styles.timeline}`}>
+          <div><h2 className="title">Our story so far</h2></div>
+          <ol>
+            {timelineEvents.map(({date, title, description, href, link}) => (
+              <li key={date}>
+                <time dateTime={date}>{date}</time>
+                <Reveal>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  {href && <Link className="text-link" href={href}>{link} <ArrowRight size={18}/></Link>}
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <NextStory href="/partners" label="Our partners" tone="purple">Meet the teams in Sri Lanka</NextStory>
+    </>
   );
 }

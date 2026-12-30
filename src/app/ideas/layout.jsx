@@ -1,6 +1,7 @@
 export const metadata = {
   title: 'Ideas Hub',
-  description: 'Emerging initiative ideas for the 2026 trip (volunteers only).',
+  description: 'A space for Aram volunteers to explore workshop ideas.',
+  robots: { index: false, follow: false },
 };
 
 export default function Layout({ children }) {

@@ -34,18 +34,34 @@ export const DISTRICT_META = {
 
 export const DISPLAY_NAMES = { NuwaraEliya: 'Nuwara Eliya' };
 
-/**
- * Enrich a GeoJSON FeatureCollection with district codes and display names.
- * Mutates features in place and returns the geo object.
- */
-export function enrichGeoData(geo) {
-  for (const f of geo.features) {
-    const meta = DISTRICT_META[f.properties.NAME_1];
-    if (meta) {
-      f.properties.code = meta.code;
-      f.properties.name = DISPLAY_NAMES[f.properties.NAME_1] || f.properties.NAME_1;
-      f.properties.province = meta.province;
-    }
-  }
-  return geo;
+export const districts = Object.entries(DISTRICT_META).map(([key, meta]) => ({
+  ...meta,
+  name: DISPLAY_NAMES[key] || key,
+}));
+
+// Local equirectangular projection centred on Sri Lanka, in a 640 by 610 viewport.
+export function project([longitude, latitude]) {
+  return [320 + (longitude - 80.75) * 132, 312 - (latitude - 7.825) * 133];
+}
+
+export function districtPaths(geo) {
+  return geo.features.map(({ properties, geometry }) => {
+    const { code } = DISTRICT_META[properties.NAME_1];
+    const rings = geometry.type === 'Polygon' ? geometry.coordinates : geometry.coordinates.flat();
+    let west = Infinity, east = -Infinity, north = Infinity, south = -Infinity;
+    const d = rings.map(ring => {
+      const points = [];
+      for (const point of ring) {
+        const [x, y] = project(point);
+        west = Math.min(west, x);
+        east = Math.max(east, x);
+        north = Math.min(north, y);
+        south = Math.max(south, y);
+        const pair = Math.round(x * 4) + ',' + Math.round(y * 4);
+        if (points.at(-1) !== pair) points.push(pair);
+      }
+      return 'M' + points.join(' ') + 'Z';
+    }).join('');
+    return { code, d, x: (west + east) / 2, y: (north + south) / 2 };
+  });
 }
